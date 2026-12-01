@@ -138,7 +138,9 @@ function renderRelease(section, project) {
   const note = section.querySelector('.release-note');
   const checksum = section.querySelector('.release-checksum');
 
+  facts.replaceChildren();links.replaceChildren();checksum.hidden=true;
   const entries = [];
+  if (release?.arch) entries.push(['架构', release.arch]);
   if (platform) entries.push(['平台', platform]);
   if (release) {
     const version = 'v' + release.version;
@@ -198,3 +200,23 @@ function getDownloadUrl(value) {
     return null;
   }
 }
+
+// TrackProject downloads v1
+// Only download metadata is supplied by this separately published file.
+async function refreshPublishedDownloads() {
+  try {
+    const response = await fetch('downloads.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data.schemaVersion !== 1 || !data.projects) return;
+    for (const project of projects) {
+      const release = data.projects[project.id];
+      if (!release || typeof release.version !== 'string' || !['stable','preview'].includes(release.channel) ||
+          !Number.isSafeInteger(release.bytes) || release.bytes < 1 || !/^[a-f0-9]{64}$/.test(release.sha256) ||
+          release.platform !== 'windows' || release.arch !== 'x64' || (!getDownloadUrl(release.downloads?.github) && !getDownloadUrl(release.downloads?.cloud))) continue;
+      const section = document.getElementById(project.id + '-download');
+      if (section) renderRelease(section, { ...project, platform: 'Windows', release });
+    }
+  } catch { /* Existing website content remains available on connection errors. */ }
+}
+void refreshPublishedDownloads();
