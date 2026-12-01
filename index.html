@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="himine-version" content="1.0.0">
+  <meta name="description" content="HiMine 的独立作品。浏览落点、HiRC、家了么和夏天的错题本。">
+  <title>HiMine · 独立作品</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#projects">跳到作品</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top">HiMine<span>.</span></a>
+      <nav class="site-nav" aria-label="作品">
+        <a href="#luodian">落点</a>
+        <a href="#hirc">HiRC</a>
+        <a href="#family">家了么</a>
+        <a href="#study">夏天的错题本</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <header class="intro">
+      <h1>我做的<span>小工具</span></h1>
+      <p>整理文件、记桌面待办、安排家里的事、陪孩子复习错题。</p>
+      <div class="intro-actions">
+        <a class="button button-primary" href="#projects">浏览作品</a>
+        <a class="button button-secondary" href="#luodian-download">版本与下载</a>
+      </div>
+    </header>
+
+    <div class="project-layout">
+      <nav class="project-rail" aria-label="页内作品导航" hidden>
+        <p>作品</p>
+        <div class="rail-links"></div>
+      </nav>
+      <section id="projects" class="project-stack" aria-label="作品介绍"></section>
+    </div>
+    <noscript><p class="noscript">启用 JavaScript 后可查看作品与下载信息。</p></noscript>
+  </main>
+
+  <footer class="shell site-footer">
+    <a class="wordmark" href="#top">HiMine<span>.</span></a>
+    <a href="#projects">作品</a>
+  </footer>
+
+  <template id="project-template">
+    <article class="project">
+      <div class="project-copy">
+        <div class="project-brand">
+          <img class="project-icon" width="40" height="40" alt="" hidden>
+          <h2></h2>
+        </div>
+        <p class="project-headline"></p>
+        <p class="project-description"></p>
+        <ul class="project-highlights" aria-label="功能亮点" role="list" hidden></ul>
+        <div class="project-release">
+          <dl class="release-facts"></dl>
+          <div class="project-actions"></div>
+          <p class="release-note"></p>
+          <details class="release-checksum" hidden>
+            <summary>SHA-256</summary>
+            <code></code>
+          </details>
+        </div>
+      </div>
+      <div class="project-stage"></div>
+    </article>
+  </template>
+
+  <template id="luodian-stage">
+    <figure class="luodian-figure">
+      <img src="assets/luodian-cover.png" width="1254" height="1254" alt="落点的薄荷绿吉祥物，靠着装有标签文件的蓝色归档盒" fetchpriority="high">
+      <figcaption><button class="stage-button" type="button" data-screenshot>查看软件界面</button></figcaption>
+    </figure>
+  </template>
+
+  <template id="hirc-stage">
+    <div class="hirc-stage">
+      <div class="task-demo">
+        <div class="task-heading">
+          <img src="assets/hirc-icon.png" width="38" height="38" alt="">
+          <div><strong>今天的待办</strong><p>交互演示</p></div>
+        </div>
+        <label><input type="checkbox" checked><span>整理本周待办</span></label>
+        <label><input type="checkbox"><span>核对发布版本</span></label>
+        <label><input type="checkbox"><span>写今天的日报</span></label>
+        <div class="task-progress">
+          <progress max="3" value="1" aria-label="任务完成进度"></progress>
+          <output aria-live="polite">1 / 3</output>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <template id="family-stage">
+    <figure class="family-stage">
+      <div class="fridge-note note-main"><strong>今晚的菜</strong><p>番茄炒蛋<br>蒜蓉西兰花</p></div>
+      <div class="fridge-note note-small"><strong>冰箱贴</strong><p>明早记得带水果</p></div>
+      <figcaption>家庭留言与菜谱示例</figcaption>
+    </figure>
+  </template>
+
+  <template id="study-stage">
+    <figure class="study-stage">
+      <div class="notebook">
+        <span>数学错题</span>
+        <p><del>36 ÷ 4 = 8</del></p>
+        <p><strong>36 ÷ 4 = 9</strong></p>
+        <p>用 <b>9 × 4</b> 验算</p>
+      </div>
+      <figcaption>错题整理示例</figcaption>
+    </figure>
+  </template>
+
+  <dialog id="screenshot-dialog" aria-labelledby="screenshot-title">
+    <div class="dialog-header">
+      <h2 id="screenshot-title">落点 · 文件整理</h2>
+      <form method="dialog"><button class="button button-secondary" type="submit">关闭</button></form>
+    </div>
+    <img src="assets/luodian-organize.png" width="1742" height="1123" alt="落点 Windows 文件整理界面，项目名称与归档路径已脱敏" loading="lazy">
+  </dialog>
+</body>
+</html>
