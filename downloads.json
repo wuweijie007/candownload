@@ -1,4 +1,18 @@
 {
   "schemaVersion": 1,
-  "projects": {}
+  "projects": {
+    "luodian": {
+      "version": "1.4.7",
+      "channel": "stable",
+      "platform": "windows",
+      "arch": "x64",
+      "bytes": 42564271,
+      "sha256": "e28b83a1da33e14ad6d034fa581a24a66613ecfc78332e4cbf7c43490f80dabe",
+      "cloudPending": true,
+      "downloads": {
+        "github": "https://github.com/wuweijie007/candownload/releases/download/luodian-v1.4.7/Luodian-1.4.7-windows-x64-build.f278494d.exe",
+        "cloud": null
+      }
+    }
+  }
 }
