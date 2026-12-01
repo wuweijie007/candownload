@@ -30,7 +30,8 @@
             "cloud": null
           }
         }
-      ]
+      ],
+      "legacyOverrides": true
     },
     {
       "id": "paper-todo",
@@ -74,7 +75,8 @@
             "cloud": null
           }
         }
-      ]
+      ],
+      "legacyOverrides": false
     },
     {
       "id": "hirc",
@@ -104,7 +106,8 @@
           "platform": "windows",
           "arch": "x64"
         }
-      ]
+      ],
+      "legacyOverrides": true
     },
     {
       "id": "family",
@@ -121,7 +124,8 @@
       "theme": "peach",
       "stage": "family",
       "visible": true,
-      "releases": []
+      "releases": [],
+      "legacyOverrides": true
     },
     {
       "id": "study",
@@ -138,7 +142,8 @@
       "theme": "green",
       "stage": "study",
       "visible": true,
-      "releases": []
+      "releases": [],
+      "legacyOverrides": true
     }
   ]
 }

@@ -56,10 +56,10 @@ function navigation(){
     entries.forEach((entry,index)=>{if(entry.section.getBoundingClientRect().top<=readingLine)current=index;});
     if(scrollY>0&&document.documentElement.scrollHeight-innerHeight-scrollY<=2)current=entries.length-1;
     entries.forEach((entry,index)=>entry.links.forEach(a=>{if(index===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}));
-    if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));}
+    if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));rail.style.setProperty('--rail-fill',({indigo:'#dfe2ff',pink:'#ffdeeb',peach:'#ffe4bd',green:'#e1f5cd'})[entries[current].section.dataset.theme]||'#dfe2ff');}
   }
   const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
-  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);update();
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);observer.observe(stack);observer.observe(header);}update();
 }
 function interactions(){
   for(const button of stack.querySelectorAll('[data-screenshot]'))button.addEventListener('click',()=>document.querySelector('#screenshot-dialog')?.showModal());
@@ -72,7 +72,7 @@ async function boot(){
     if(catalog.schemaVersion!==1||!Array.isArray(catalog.products)||catalog.products.length>50)throw Error('invalid catalog');
     let overrides={};try{const result=await fetch('downloads.json',{cache:'no-store'});if(result.ok)overrides=(await result.json()).projects||{};}catch{}
     const visible=catalog.products.filter(p=>p.visible===true&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(p.id));
-    stack.replaceChildren(...visible.map(p=>{const product={...p};const legacy=overrides[p.id];if(validRelease(legacy))product.releases=[legacy,...(p.releases||[]).filter(r=>r.platform!==legacy.platform)];return renderProject(product);}));
+    stack.replaceChildren(...visible.map(p=>{const product={...p};const legacy=overrides[p.id];if(p.legacyOverrides!==false&&validRelease(legacy))product.releases=[legacy,...(p.releases||[]).filter(r=>r.platform!==legacy.platform)];return renderProject(product);}));
     navigation();interactions();document.documentElement.dataset.catalog='ready';
   }catch{stack.replaceChildren(element('p','catalog-error','作品资料暂时无法加载，请稍后刷新。'));document.querySelector('.site-nav').replaceChildren();document.querySelector('.project-rail').hidden=true;document.documentElement.dataset.catalog='unavailable';}
 }
