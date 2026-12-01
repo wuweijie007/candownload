@@ -1,5 +1,6 @@
 // TrackProject catalog v1. Hidden records remain in catalog.json, never the DOM.
 // TrackProject downloads v1. Existing download overrides remain compatible.
+import {cardPalette} from './catalog-colors.js';
 const stack=document.querySelector('#projects');
 const template=document.querySelector('#project-template');
 function https(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
@@ -25,6 +26,8 @@ function validRelease(r){return r&&['android','windows'].includes(r.platform)&&t
 function renderProject(project){
   const fragment=template.content.cloneNode(true),article=fragment.querySelector('.project');
   article.id=project.id;article.dataset.theme=project.theme||'indigo';article.setAttribute('aria-labelledby',project.id+'-title');
+  const palette=cardPalette(project.color,project.theme);
+  for(const [key,value] of Object.entries({wash:palette.wash,outline:palette.outline,stage:palette.accent,'highlight-ink':palette.ink,'project-dot':palette.accent,'card-accent':palette.accent,'card-buttonText':palette.buttonText}))article.style.setProperty('--'+key,value);
   const title=article.querySelector('h2');title.id=project.id+'-title';title.textContent=project.title;
   article.querySelector('.project-headline').textContent=project.headline;
   article.querySelector('.project-description').textContent=project.description;
@@ -56,7 +59,7 @@ function navigation(){
     entries.forEach((entry,index)=>{if(entry.section.getBoundingClientRect().top<=readingLine)current=index;});
     if(scrollY>0&&document.documentElement.scrollHeight-innerHeight-scrollY<=2)current=entries.length-1;
     entries.forEach((entry,index)=>entry.links.forEach(a=>{if(index===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}));
-    if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));rail.style.setProperty('--rail-fill',({indigo:'#dfe2ff',pink:'#ffdeeb',peach:'#ffe4bd',green:'#e1f5cd'})[entries[current].section.dataset.theme]||'#dfe2ff');}
+    if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));rail.style.setProperty('--rail-fill',getComputedStyle(entries[current].section).getPropertyValue('--wash'));}
   }
   const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);observer.observe(stack);observer.observe(header);}update();
