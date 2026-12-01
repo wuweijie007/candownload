@@ -1,0 +1,79 @@
+// TrackProject catalog v1. Hidden records remain in catalog.json, never the DOM.
+// TrackProject downloads v1. Existing download overrides remain compatible.
+const stack=document.querySelector('#projects');
+const template=document.querySelector('#project-template');
+function https(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}}
+function asset(value){return typeof value==='string'&&/^assets\/[\w./-]+\.(png|jpe?g|webp|svg)$/.test(value)&&!value.includes('..')?value:https(value);}
+function element(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+function releaseSection(release){
+  const section=element('section','platform-release');
+  section.append(element('h3','platform-name',release.platform==='android'?'Android':'Windows'));
+  const facts=element('dl','release-facts');
+  for(const [label,value] of [['版本','v'+release.version+(release.channel==='preview'?' · 预览版':'')],['架构',release.arch],['大小',(release.bytes/1e6).toFixed(1)+' MB']]){
+    const cell=element('div');cell.append(element('dt','',label),element('dd','',value));facts.append(cell);
+  }
+  const actions=element('div','project-actions');
+  for(const [key,label] of [['github','GitHub 下载'],['cloud','网盘下载']]){
+    const url=https(release.downloads?.[key]);
+    if(url){const link=element('a','button '+(key==='github'?'button-primary':'button-secondary'),label);link.href=url;link.rel='noopener';actions.append(link);}
+    else if(key==='cloud'&&release.cloudPending){const button=element('button','button button-secondary','网盘下载（待提供）');button.disabled=true;actions.append(button);}
+  }
+  const checksum=element('details','release-checksum');checksum.append(element('summary','','SHA-256'),element('code','',release.sha256));
+  section.append(facts,actions,checksum);return section;
+}
+function validRelease(r){return r&&['android','windows'].includes(r.platform)&&typeof r.version==='string'&&typeof r.arch==='string'&&Number.isSafeInteger(r.bytes)&&r.bytes>0&&/^[a-f0-9]{64}$/.test(r.sha256)&&['stable','preview'].includes(r.channel);}
+function renderProject(project){
+  const fragment=template.content.cloneNode(true),article=fragment.querySelector('.project');
+  article.id=project.id;article.dataset.theme=project.theme||'indigo';article.setAttribute('aria-labelledby',project.id+'-title');
+  const title=article.querySelector('h2');title.id=project.id+'-title';title.textContent=project.title;
+  article.querySelector('.project-headline').textContent=project.headline;
+  article.querySelector('.project-description').textContent=project.description;
+  const highlights=article.querySelector('.project-highlights');
+  for(const text of project.highlights||[])highlights.append(element('li','',text));highlights.hidden=!highlights.children.length;
+  const icon=article.querySelector('.project-icon');if(asset(project.icon)){icon.src=asset(project.icon);icon.hidden=false;}
+  const visual=article.querySelector('.project-stage'),image=asset(project.image);
+  const stage=document.getElementById((project.stage||project.id)+'-stage');
+  if(image){const img=element('img');img.src=image;img.alt=project.title+' 展示图';img.loading='lazy';visual.append(img);}
+  else if(stage)visual.append(stage.content.cloneNode(true));
+  else if(project.stage==='paper'){
+    const paper=element('div','paper-stage');paper.append(element('strong','','把每天，收进纸页'),element('p','paper-tabs','周一　周二　周三　周四　周五'));
+    const lines=element('div','paper-lines');for(const label of ['整理今天的待办','记录一步进展','写下今天的收获'])lines.append(element('p','','□  '+label));
+    paper.append(lines,element('small','','Windows · Android'));visual.append(paper);
+  }else visual.append(element('div','generic-stage',project.title));
+  const downloads=article.querySelector('.project-release');downloads.id=project.id+'-download';downloads.replaceChildren();
+  const releases=(project.releases||[]).filter(validRelease);
+  if(releases.length)downloads.append(...releases.map(releaseSection));else downloads.append(element('p','release-note','暂未开放下载。'));
+  return article;
+}
+function navigation(){
+  const header=document.querySelector('.site-header'),nav=header.querySelector('.site-nav'),rail=document.querySelector('.project-rail'),list=rail.querySelector('.rail-links');
+  nav.replaceChildren();list.replaceChildren();
+  const entries=[...stack.querySelectorAll(':scope > .project')].map(section=>{
+    const links=[nav,list].map(parent=>{const a=element('a','',section.querySelector('h2').textContent);a.href='#'+section.id;parent.append(a);return a;});return {section,links};
+  });rail.hidden=!entries.length;
+  let scheduled=false;
+  function update(){scheduled=false;const readingLine=Math.max(header.getBoundingClientRect().bottom+16,innerHeight*.35);let current=0;
+    entries.forEach((entry,index)=>{if(entry.section.getBoundingClientRect().top<=readingLine)current=index;});
+    if(scrollY>0&&document.documentElement.scrollHeight-innerHeight-scrollY<=2)current=entries.length-1;
+    entries.forEach((entry,index)=>entry.links.forEach(a=>{if(index===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}));
+    if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));}
+  }
+  const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);update();
+}
+function interactions(){
+  for(const button of stack.querySelectorAll('[data-screenshot]'))button.addEventListener('click',()=>document.querySelector('#screenshot-dialog')?.showModal());
+  for(const demo of stack.querySelectorAll('.task-demo'))demo.addEventListener('change',()=>{const tasks=[...demo.querySelectorAll('input')],done=tasks.filter(t=>t.checked).length;demo.querySelector('progress').value=done;demo.querySelector('output').textContent=done+' / '+tasks.length;});
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('entered');observer.unobserve(entry.target);}},{threshold:.12});stack.querySelectorAll('.project,.project-highlights:not([hidden])').forEach(node=>observer.observe(node));}
+}
+async function boot(){
+  try{
+    const response=await fetch('catalog.json',{cache:'no-store'});if(!response.ok)throw Error('catalog unavailable');const catalog=await response.json();
+    if(catalog.schemaVersion!==1||!Array.isArray(catalog.products)||catalog.products.length>50)throw Error('invalid catalog');
+    let overrides={};try{const result=await fetch('downloads.json',{cache:'no-store'});if(result.ok)overrides=(await result.json()).projects||{};}catch{}
+    const visible=catalog.products.filter(p=>p.visible===true&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(p.id));
+    stack.replaceChildren(...visible.map(p=>{const product={...p};const legacy=overrides[p.id];if(validRelease(legacy))product.releases=[legacy,...(p.releases||[]).filter(r=>r.platform!==legacy.platform)];return renderProject(product);}));
+    navigation();interactions();document.documentElement.dataset.catalog='ready';
+  }catch{stack.replaceChildren(element('p','catalog-error','作品资料暂时无法加载，请稍后刷新。'));document.querySelector('.site-nav').replaceChildren();document.querySelector('.project-rail').hidden=true;document.documentElement.dataset.catalog='unavailable';}
+}
+void boot();
