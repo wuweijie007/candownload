@@ -73,6 +73,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .button-primary:hover { background: #202aa5; }
 .button-secondary { background: #fffdf6; color: var(--ink); border-color: #cdc6df; }
 .button-secondary:hover { border-color: var(--blue); color: var(--blue); }
+.button:disabled { background: #fff9; border-color: var(--outline); color: var(--muted); cursor: default; }
 
 .project-rail { display: none; }
 .project-stack { display: grid; min-width: 0; gap: clamp(1.2rem, 2.8vw, 2rem); }

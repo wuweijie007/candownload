@@ -13,6 +13,7 @@ const projects = [
       channel: 'stable',
       bytes: 42917503,
       sha256: '1f451d976784a3b3bd526f3a84fea39773f971695c9054e4c76da705a0a26d2e',
+      cloudPending: true,
       downloads: {
         github: null,
         cloud: null,

@@ -162,21 +162,31 @@ function renderRelease(section, project) {
     checksum.querySelector('code').textContent = release.sha256;
   }
 
-  const downloads = channels.flatMap(channel => {
+  let hasDownload = false;
+  for (const channel of channels) {
     const url = getDownloadUrl(release?.downloads?.[channel.key]);
-    if (!url) return [];
+    if (!url) {
+      if (channel.key === 'cloud' && release?.cloudPending) {
+        const placeholder = document.createElement('button');
+        placeholder.type = 'button';
+        placeholder.className = 'button button-secondary';
+        placeholder.disabled = true;
+        placeholder.textContent = '网盘下载（待提供）';
+        links.append(placeholder);
+      }
+      continue;
+    }
     const link = document.createElement('a');
     link.className = 'button ' + (channel.key === 'github' ? 'button-primary' : 'button-secondary');
     link.href = url.href;
     link.textContent = channel.name;
-    return [link];
-  });
+    links.append(link);
+    hasDownload = true;
+  }
 
-  links.append(...downloads);
-  links.hidden = downloads.length === 0;
-
+  links.hidden = links.children.length === 0;
   note.textContent = '暂未开放下载。';
-  note.hidden = downloads.length > 0;
+  note.hidden = hasDownload;
 }
 
 function getDownloadUrl(value) {
