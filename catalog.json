@@ -14,8 +14,10 @@
       "icon": "assets/luodian-icon.png",
       "image": "",
       "theme": "pink",
+      "color": "#dc3476",
       "stage": "luodian",
       "visible": true,
+      "legacyOverrides": true,
       "releases": [
         {
           "version": "1.4.7",
@@ -30,8 +32,7 @@
             "cloud": null
           }
         }
-      ],
-      "legacyOverrides": true
+      ]
     },
     {
       "id": "paper-todo",
@@ -46,8 +47,10 @@
       "icon": "",
       "image": "",
       "theme": "indigo",
+      "color": "#5047c9",
       "stage": "paper",
       "visible": true,
+      "legacyOverrides": false,
       "releases": [
         {
           "version": "0.2.40",
@@ -75,8 +78,7 @@
             "cloud": null
           }
         }
-      ],
-      "legacyOverrides": false
+      ]
     },
     {
       "id": "hirc",
@@ -91,8 +93,10 @@
       "icon": "assets/hirc-icon.png",
       "image": "",
       "theme": "indigo",
+      "color": "#5047c9",
       "stage": "hirc",
       "visible": false,
+      "legacyOverrides": true,
       "releases": [
         {
           "version": "2.0.0-beta15",
@@ -106,8 +110,7 @@
           "platform": "windows",
           "arch": "x64"
         }
-      ],
-      "legacyOverrides": true
+      ]
     },
     {
       "id": "family",
@@ -122,10 +125,25 @@
       "icon": "",
       "image": "",
       "theme": "peach",
+      "color": "#ac4c13",
       "stage": "family",
       "visible": true,
-      "releases": [],
-      "legacyOverrides": true
+      "legacyOverrides": false,
+      "releases": [
+        {
+          "version": "1.1.2",
+          "channel": "stable",
+          "platform": "android",
+          "arch": "universal",
+          "bytes": 50086268,
+          "sha256": "3e9d595e4a9f3321a11e8967a512100862ccafc19e234645db394d833fae516c",
+          "cloudPending": true,
+          "downloads": {
+            "github": "https://github.com/wuweijie007/candownload/releases/download/family-v1.1.2/family-1.1.2-compatible-android-build.eb9c9cde.apk",
+            "cloud": null
+          }
+        }
+      ]
     },
     {
       "id": "study",
@@ -140,10 +158,11 @@
       "icon": "",
       "image": "",
       "theme": "green",
+      "color": "#397744",
       "stage": "study",
       "visible": true,
-      "releases": [],
-      "legacyOverrides": true
+      "legacyOverrides": true,
+      "releases": []
     }
   ]
 }
