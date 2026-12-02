@@ -161,8 +161,22 @@
       "color": "#397744",
       "stage": "study",
       "visible": true,
-      "legacyOverrides": true,
-      "releases": []
+      "legacyOverrides": false,
+      "releases": [
+        {
+          "version": "0.11.8",
+          "channel": "stable",
+          "platform": "windows",
+          "arch": "x64",
+          "bytes": 51768034,
+          "sha256": "4351fb622be1b1aedd92022c9db0e02ae1dc4c98dcb46780dbc324b084f72455",
+          "cloudPending": true,
+          "downloads": {
+            "github": "https://github.com/wuweijie007/candownload/releases/download/study-v0.11.8/XiatianCuoti-0.11.8-windows-x64-public-build.23a0aaaf.zip",
+            "cloud": null
+          }
+        }
+      ]
     }
   ]
 }
