@@ -426,6 +426,18 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "985897b1-1c2c-4997-9937-17cdd01dcdcd",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "全国教材pdf",
+        "type": "link",
+        "url": "https://x.com/RachidSettas/status/2126983118070403168",
+        "categoryId": "personal-interests",
+        "tags": [],
+        "topicIds": []
+      }
     }
   ]
 }
