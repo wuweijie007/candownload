@@ -453,6 +453,21 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "966ebd0d-d0e8-4c8d-9d4e-d2e2e7b214fd",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "DeepTutor部署教程！ ——DeepTuto...",
+        "type": "link",
+        "url": "https://v.douyin.com/Ru2tBXBoTqg/",
+        "categoryId": "personal-interests",
+        "tags": [
+          "我baby",
+          "ai家教"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
