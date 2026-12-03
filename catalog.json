@@ -165,7 +165,18 @@
       "color": "#397744",
       "stage": "study",
       "visible": true,
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/catalog/study/screenshot-5ced0f15e8287ba87c6edf565082cf1401afed5be47c1865aa4fdbfcbd9da959.png",
+          "title": "错题解析与教学图示",
+          "platform": "windows"
+        },
+        {
+          "src": "assets/catalog/study/screenshot-418d4a7f9c414c7ef1b4898a5218037282164057857986df06391ada871e3326.png",
+          "title": "生字本与复习安排",
+          "platform": "windows"
+        }
+      ],
       "legacyOverrides": false,
       "releases": [
         {
