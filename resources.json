@@ -60,6 +60,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "d467a5ae-fb3a-420e-b481-c4443e5fe737",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "一年级思维题",
+        "type": "video",
+        "url": "https://v.douyin.com/jsJidFVQxEk/",
+        "categoryId": "family-education",
+        "tags": [
+          "思维题"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
