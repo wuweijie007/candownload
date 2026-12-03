@@ -272,6 +272,21 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "eb8abb87-b005-4e5e-9c61-2b5e6b147175",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "除法的本质",
+        "type": "video",
+        "url": "https://v.douyin.com/PYNtFFxjCDs/",
+        "categoryId": "family-education",
+        "tags": [
+          "除法本质",
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
