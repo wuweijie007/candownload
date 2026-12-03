@@ -199,6 +199,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "de01d75f-c7b6-4c3d-9bb0-9ae141bcb0ee",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "二年级数学 盈亏问题",
+        "type": "video",
+        "url": "https://v.douyin.com/klh6ACDp64Y/",
+        "categoryId": "family-education",
+        "tags": [
+          "盈亏问题"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
