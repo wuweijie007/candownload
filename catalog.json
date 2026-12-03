@@ -45,13 +45,24 @@
         "整理日报和周报",
         "手机与 Windows 云端同步"
       ],
-      "icon": "",
-      "image": "",
+      "icon": "assets/catalog/paper-todo/logo-a934d2e1e9c2d26141374cd72cf71783884c14155a0f1b7b00857951d511eeef.png",
+      "image": "assets/catalog/paper-todo/cover-7cebbdb37c0c4a32d41302b8ea65cb12f87a6af4495de126a4176becaf467af9.png",
       "theme": "indigo",
       "color": "#5047c9",
       "stage": "paper",
       "visible": true,
-      "screenshots": [],
+      "screenshots": [
+        {
+          "src": "assets/catalog/paper-todo/screenshot-21a47096c99a9cc1547980269d9028ca3475ec037d263fe2712a3513fcfc0c0e.png",
+          "title": "Windows · 我的日签",
+          "platform": "windows"
+        },
+        {
+          "src": "assets/catalog/paper-todo/screenshot-e1bdffef56749c75e7e75a0dfee8159ecfae9e2fc75703313106fa1787f9077f.png",
+          "title": "Android 待办主界面",
+          "platform": "android"
+        }
+      ],
       "legacyOverrides": false,
       "releases": [
         {
