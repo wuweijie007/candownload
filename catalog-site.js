@@ -1,4 +1,5 @@
 // TrackProject catalog v1. Hidden records remain in catalog.json, never the DOM.
+// TrackProject gallery v1. Brand covers and real screenshots have distinct roles.
 // TrackProject downloads v1. Existing download overrides remain compatible.
 import {cardPalette} from './catalog-colors.js';
 const stack=document.querySelector('#projects');
@@ -36,17 +37,35 @@ function renderProject(project){
   const icon=article.querySelector('.project-icon');if(asset(project.icon)){icon.src=asset(project.icon);icon.hidden=false;}
   const visual=article.querySelector('.project-stage'),image=asset(project.image);
   const stage=document.getElementById((project.stage||project.id)+'-stage');
-  if(image){const img=element('img');img.src=image;img.alt=project.title+' 展示图';img.loading='lazy';visual.append(img);}
+  if(image){const figure=element('figure','project-cover'),img=element('img');img.src=image;img.alt=project.title+' 官网封面';img.loading='lazy';figure.append(img);visual.append(figure);}
   else if(stage)visual.append(stage.content.cloneNode(true));
   else if(project.stage==='paper'){
     const paper=element('div','paper-stage');paper.append(element('strong','','把每天，收进纸页'),element('p','paper-tabs','周一　周二　周三　周四　周五'));
     const lines=element('div','paper-lines');for(const label of ['整理今天的待办','记录一步进展','写下今天的收获'])lines.append(element('p','','□  '+label));
     paper.append(lines,element('small','','Windows · Android'));visual.append(paper);
   }else visual.append(element('div','generic-stage',project.title));
+  const screenshots=(Array.isArray(project.screenshots)?project.screenshots:[]).filter(s=>s&&asset(s.src)).slice(0,8);
+  if(!screenshots.length&&project.id==='luodian')screenshots.push({src:'assets/luodian-organize.png',title:'落点 · 文件整理',platform:'windows'});
+  let screenshotButton=visual.querySelector('[data-screenshot]');
+  if(screenshots.length){
+    if(!screenshotButton){screenshotButton=element('button','stage-button stage-gallery-button','查看软件界面');screenshotButton.type='button';visual.append(screenshotButton);}
+    screenshotButton.setAttribute('aria-label','查看'+project.title+'的软件界面');
+    screenshotButton.addEventListener('click',()=>showScreenshots(project.title,screenshots));
+  }else if(screenshotButton)screenshotButton.remove();
   const downloads=article.querySelector('.project-release');downloads.id=project.id+'-download';downloads.replaceChildren();
   const releases=(project.releases||[]).filter(validRelease);
   if(releases.length)downloads.append(...releases.map(releaseSection));else downloads.append(element('p','release-note','暂未开放下载。'));
   return article;
+}
+function showScreenshots(title,screenshots){
+  const dialog=document.querySelector('#screenshot-dialog');if(!dialog)return;
+  dialog.querySelector('h2').textContent=title+' · 软件界面';
+  for(const child of [...dialog.children])if(!child.classList.contains('dialog-header'))child.remove();
+  const controls=element('div','screenshot-tabs'),figure=element('figure','screenshot-view'),image=element('img'),caption=element('figcaption');
+  image.decoding='async';figure.append(image,caption);dialog.append(controls,figure);
+  function select(index){const shot=screenshots[index];image.src=asset(shot.src);image.alt=shot.title||title+' 软件界面';caption.textContent=(shot.title||'软件界面')+(shot.platform?' · '+({windows:'Windows',android:'Android',web:'网页'}[shot.platform]||''):'');[...controls.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));}
+  screenshots.forEach((shot,index)=>{const button=element('button','screenshot-tab',shot.title||'软件界面 '+(index+1));button.type='button';button.addEventListener('click',()=>select(index));controls.append(button);});
+  controls.hidden=screenshots.length<2;select(0);dialog.showModal();
 }
 function navigation(){
   const header=document.querySelector('.site-header'),nav=header.querySelector('.site-nav'),rail=document.querySelector('.project-rail'),list=rail.querySelector('.rail-links');
@@ -65,7 +84,6 @@ function navigation(){
   addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);observer.observe(stack);observer.observe(header);}update();
 }
 function interactions(){
-  for(const button of stack.querySelectorAll('[data-screenshot]'))button.addEventListener('click',()=>document.querySelector('#screenshot-dialog')?.showModal());
   for(const demo of stack.querySelectorAll('.task-demo'))demo.addEventListener('change',()=>{const tasks=[...demo.querySelectorAll('input')],done=tasks.filter(t=>t.checked).length;demo.querySelector('progress').value=done;demo.querySelector('output').textContent=done+' / '+tasks.length;});
   if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('entered');observer.unobserve(entry.target);}},{threshold:.12});stack.querySelectorAll('.project,.project-highlights:not([hidden])').forEach(node=>observer.observe(node));}
 }
