@@ -438,6 +438,21 @@
         "tags": [],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "a9018e30-ec6b-4639-891c-20c9805c75a2",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "小红书上一个卖了 2 万单的「英语漫画单词卡",
+        "type": "link",
+        "url": "https://x.com/dalu_ai/status/2126577730703503424",
+        "categoryId": "personal-interests",
+        "tags": [
+          "黄大路",
+          "英语漫画单词卡"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
