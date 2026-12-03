@@ -412,6 +412,20 @@
         "tags": [],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "7189be9e-848b-4086-9c72-ff3631affa64",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "国内从小学一路到大学的教材PDF",
+        "type": "link",
+        "url": "https://x.com/0xGky/status/2126838552084598839",
+        "categoryId": "personal-interests",
+        "tags": [
+          "Gk"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
