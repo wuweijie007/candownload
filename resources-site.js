@@ -2,13 +2,17 @@ const view = document.querySelector('#resources');
 const portfolio = document.querySelector('#portfolio-view');
 const list = document.querySelector('#trackproject-resources');
 const status = view.querySelector('[role="status"]');
-const filters = view.querySelector('.resource-filters');
-const search = filters.querySelector('input');
-const category = filters.querySelector('select');
+const searchPanel = view.querySelector('.resource-search');
+const search = searchPanel.querySelector('input');
+const categoryNavigation = view.querySelector('.resource-categories');
+const subcategoryNavigation = view.querySelector('.resource-subcategories');
 const topics = view.querySelector('.resource-topics');
 const nav = document.querySelector('.site-nav');
 const resourceTypes = { video: '视频', image: '图片', link: '链接', other: '其他' };
+const resourceIcons = { video: '▶', image: '▧', link: '↗', other: '◇' };
 const anchor = /^#resource-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+let categoryId = '';
+let subcategoryId = '';
 let topicId = '';
 let loading;
 let documentData;
@@ -28,59 +32,136 @@ function https(value) {
   return null;
 }
 
-function renderCard({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
-  const card = element('article', undefined, 'resource-card');
-  card.id = `resource-${resourceId}`;
-  card.dataset.resourceRevision = String(resourceRevision);
-  card.tabIndex = -1;
+function resourceIcon(type) {
+  const icon = element('span', resourceIcons[type] ?? resourceIcons.other, 'resource-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  return icon;
+}
+
+function renderRow({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
+  const row = element('article', undefined, 'resource-row');
+  row.id = `resource-${resourceId}`;
+  row.dataset.resourceRevision = String(resourceRevision);
+  row.tabIndex = -1;
   const title = element('h2', resource.title);
-  title.id = `${card.id}-title`;
-  card.setAttribute('aria-labelledby', title.id);
+  title.id = `${row.id}-title`;
+  row.setAttribute('aria-labelledby', title.id);
   const cover = https(resource.coverUrl);
   if (cover) {
     const image = element('img', undefined, 'resource-cover');
-    image.setAttribute('src', cover);
     image.alt = '';
     image.loading = 'lazy';
     image.referrerPolicy = 'no-referrer';
-    card.append(image);
+    image.addEventListener('error', () => image.replaceWith(resourceIcon(resource.type)), { once: true });
+    image.setAttribute('src', cover);
+    row.append(image);
+  } else {
+    row.append(resourceIcon(resource.type));
   }
-  card.append(element('p', [resourceTypes[resource.type], ...classification].join(' · '), 'resource-meta'), title);
-  if (resource.summary) card.append(element('p', resource.summary, 'resource-summary'));
+  const body = element('div', undefined, 'resource-body');
+  body.append(element('p', [resourceTypes[resource.type], ...classification].filter(Boolean).join(' · '), 'resource-meta'), title);
+  if (resource.summary) body.append(element('p', resource.summary, 'resource-summary'));
   for (const labels of [resource.tags ?? [], selectedTopics]) {
     if (!labels.length) continue;
     const tags = element('ul', undefined, 'resource-tags');
     tags.append(...labels.map(label => element('li', label)));
-    card.append(tags);
+    body.append(tags);
   }
+  row.append(body);
   const url = https(resource.url);
   if (url) {
     const link = element('a', '打开资源', 'button button-secondary');
     link.setAttribute('href', url);
     link.rel = 'noreferrer';
-    card.append(link);
+    row.append(link);
   }
-  return card;
+  return row;
+}
+
+const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase().replace(/\bpower\s*point\b/g, 'ppt').trim();
+const termsOf = query => query ? query.split(/\s+/) : [];
+const includesTerms = (fields, terms) => {
+  const text = normalize(fields.join(' '));
+  if (terms.every(term => text.includes(term))) return true;
+  const compact = fields.map(field => normalize(field).replace(/\s+/g, '')).join(' ');
+  return terms.every(term => text.includes(term) || compact.includes(term));
+};
+const topicWords = topic => [topic.label, ...(topic.aliases ?? [])];
+
+function filterButton(entry, activeId, select) {
+  const button = element('button', entry.label);
+  button.type = 'button';
+  button.value = entry.id;
+  button.setAttribute('aria-pressed', String(entry.id === activeId));
+  button.addEventListener('click', () => select(entry.id));
+  return button;
+}
+
+function selectCategory(id = '', subcategory = '') {
+  categoryId = id;
+  subcategoryId = subcategory;
+  topicId = '';
+  for (const button of categoryNavigation.children) button.setAttribute('aria-pressed', String(button.value === id));
+  const choices = documentData.categories.find(group => group.id === id)?.subcategories ?? [];
+  subcategoryNavigation.hidden = !choices.length;
+  subcategoryNavigation.replaceChildren(...(choices.length ? [{ id: '', label: '全部子分类' }, ...choices] : []).map(entry =>
+    filterButton(entry, subcategoryId, selected => {
+      subcategoryId = selected;
+      topicId = '';
+      for (const button of subcategoryNavigation.children) button.setAttribute('aria-pressed', String(button.value === selected));
+      render();
+    })));
+  render();
+}
+
+function renderTopics(scoped, terms) {
+  const visible = new Set(scoped.flatMap(entry => entry.resource.topicIds ?? []));
+  const suggestions = documentData.topics.filter(topic => topic.id === topicId || terms.length && visible.has(topic.id) && includesTerms(topicWords(topic), terms));
+  topics.hidden = !suggestions.length;
+  topics.replaceChildren(...suggestions.map(topic => {
+    const active = topic.id === topicId;
+    const button = filterButton({ id: topic.id, label: active ? `${topic.label} ×` : topic.label }, topicId, id => {
+      topicId = active ? '' : id;
+      if (topicId) search.value = '';
+      render();
+      search.focus({ preventScroll: true });
+    });
+    if (active) button.setAttribute('aria-label', `取消主题 ${topic.label}`);
+    return button;
+  }));
+}
+
+function matchRank(resource, classification, topics, query, terms) {
+  if (!terms.length) return 0;
+  const title = normalize(resource.title);
+  if (title === query) return 4;
+  if (title.startsWith(query) || terms.every(term => title.includes(term))) return 3;
+  const labels = [...(resource.tags ?? []), ...topics.flatMap(topicWords)];
+  if (includesTerms(labels, terms)) return 2;
+  return includesTerms([title, resource.summary, ...classification, ...labels], terms) ? 1 : -1;
 }
 
 function render() {
-  const query = search.value.trim().toLocaleLowerCase();
-  const cards = [];
-  for (const entry of documentData.resources) {
-    const resource = entry.resource;
-    if (category.value && category.value !== resource.categoryId) continue;
+  if (!documentData) return;
+  const query = normalize(search.value);
+  const terms = termsOf(query);
+  const scoped = documentData.resources.filter(({ resource }) =>
+    (!categoryId || resource.categoryId === categoryId) && (!subcategoryId || resource.subcategoryId === subcategoryId));
+  const matches = [];
+  for (const entry of scoped) {
+    const { resource } = entry;
     if (topicId && !resource.topicIds?.includes(topicId)) continue;
     const group = documentData.categories.find(item => item.id === resource.categoryId);
     const subcategory = group?.subcategories.find(item => item.id === resource.subcategoryId);
     const classification = [group?.label, subcategory?.label].filter(Boolean);
-    const selectedTopics = (resource.topicIds ?? []).map(id => documentData.topics.find(item => item.id === id)?.label).filter(Boolean);
-    const searchable = [resource.title, resource.summary, ...(resource.tags ?? []), ...classification].join(' ').toLocaleLowerCase();
-    if (query && !searchable.includes(query)) continue;
-    cards.push(renderCard(entry, classification, selectedTopics));
+    const tagged = (resource.topicIds ?? []).map(id => documentData.topics.find(topic => topic.id === id)).filter(Boolean);
+    const rank = matchRank(resource, classification, tagged, query, terms);
+    if (rank >= 0) matches.push({ entry, classification, tagged, rank });
   }
-  list.replaceChildren(...cards);
-  status.textContent = cards.length ? '' : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
-  for (const button of topics.children) button.setAttribute('aria-pressed', String(button.value === topicId));
+  matches.sort((a, b) => b.rank - a.rank);
+  list.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderRow(entry, classification, tagged.map(topic => topic.label))));
+  status.textContent = matches.length ? '' : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
+  renderTopics(scoped, terms);
 }
 
 async function load() {
@@ -90,18 +171,10 @@ async function load() {
     const data = await response.json();
     if (data.schemaVersion !== 1 || !['categories', 'topics', 'resources'].every(key => Array.isArray(data[key]))) throw new Error('Invalid resources');
     documentData = data;
-    category.add(new Option('全部分类', ''));
-    for (const entry of data.categories) category.add(new Option(entry.label, entry.id));
-    for (const entry of [{ id: '', label: '全部主题' }, ...data.topics]) {
-      const button = element('button', entry.label, 'button button-secondary');
-      button.type = 'button';
-      button.value = entry.id;
-      button.addEventListener('click', () => { topicId = entry.id; render(); });
-      topics.append(button);
-    }
-    filters.hidden = !data.resources.length;
-    topics.hidden = !data.resources.length || !data.topics.length;
-    render();
+    categoryNavigation.replaceChildren(...[{ id: '', label: '全部资源' }, ...data.categories].map(entry => filterButton(entry, categoryId, selectCategory)));
+    categoryNavigation.hidden = !data.categories.length;
+    searchPanel.hidden = !data.resources.length;
+    selectCategory(categoryId, subcategoryId);
   } catch {
     documentData = null;
     status.textContent = '资源暂时无法加载，请稍后刷新。';
@@ -129,9 +202,8 @@ async function route() {
   await (loading ??= load());
   if (location.hash !== hash || !deepLink || !documentData) return;
   search.value = '';
-  category.value = '';
-  topicId = '';
-  render();
+  const entry = documentData.resources.find(item => `#resource-${item.resourceId}` === hash);
+  selectCategory(entry?.resource.categoryId, entry?.resource.subcategoryId);
   const target = document.getElementById(hash.slice(1));
   if (target) {
     target.scrollIntoView();
@@ -143,6 +215,11 @@ async function route() {
 }
 
 search.addEventListener('input', render);
-category.addEventListener('change', render);
+search.addEventListener('keydown', event => {
+  const first = topics.querySelector('button');
+  if (event.key !== 'ArrowDown' || !first) return;
+  event.preventDefault();
+  first.focus();
+});
 addEventListener('hashchange', route);
 void route();

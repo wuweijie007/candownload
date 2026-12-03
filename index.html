@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="himine-version" content="1.0.8">
+  <meta name="himine-version" content="1.0.9">
   <meta name="description" content="浏览 HiMine 的独立作品，查看各平台版本与下载安装包。">
   <meta name="trackproject-resource-intake" content="v1 resources.json #resource-{resourceId}">
   <title>HiMine · 独立作品</title>
@@ -47,13 +47,19 @@
     </div>
     <section id="resources" class="resources-view" aria-labelledby="resources-title" hidden>
       <h1 id="resources-title">收录的资源</h1>
-      <div class="resource-filters" hidden>
-        <label>搜索资源<input type="search" placeholder="标题、简介、标签或分类"></label>
-        <label>分类<select></select></label>
+      <div class="resource-layout">
+        <nav class="resource-categories" aria-label="一级分类" hidden></nav>
+        <div class="resource-results">
+          <div class="resource-subcategories" role="group" aria-label="子分类" hidden></div>
+          <div class="resource-search" hidden>
+            <label for="resource-search-input">搜索资源</label>
+            <input id="resource-search-input" type="search" placeholder="标题、简介、标签或分类" autocomplete="off">
+            <div class="resource-topics" role="group" aria-label="搜索主题" hidden></div>
+          </div>
+          <p class="resource-status" role="status">正在加载资源…</p>
+          <div id="trackproject-resources" class="resource-list"></div>
+        </div>
       </div>
-      <div class="resource-topics" aria-label="搜索主题" hidden></div>
-      <p class="resource-status" role="status">正在加载资源…</p>
-      <div id="trackproject-resources" class="resource-grid"></div>
     </section>
   </main>
 
