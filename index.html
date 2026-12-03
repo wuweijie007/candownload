@@ -3,24 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="himine-version" content="1.0.6">
+  <meta name="himine-version" content="1.0.7">
   <meta name="description" content="浏览 HiMine 的独立作品，查看各平台版本与下载安装包。">
+  <meta name="trackproject-resource-intake" content="v1 resources.json #resource-{resourceId}">
   <title>HiMine · 独立作品</title>
   <link rel="stylesheet" href="styles.css">
   <script src="projects.js" defer></script>
   <script src="catalog-site.js" type="module"></script>
+  <script src="resources-site.js" type="module"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#projects">跳到作品</a>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="wordmark" href="#top">HiMine<span>.</span></a>
-      <nav class="site-nav" aria-label="作品">
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#projects" aria-current="page">作品</a>
+        <a href="#resources">收录的资源</a>
+        <span class="nav-placeholder" role="link" aria-disabled="true">找不到我</span>
       </nav>
     </div>
   </header>
 
   <main class="shell">
+    <div id="portfolio-view">
     <header class="intro">
       <h1>我做的<span>小工具</span></h1>
       <p>整理文件、记桌面待办、安排家里的事、陪孩子复习错题。</p>
@@ -38,6 +44,17 @@
       <section id="projects" class="project-stack" aria-label="作品介绍"></section>
     </div>
     <noscript><p class="noscript">启用 JavaScript 后可查看作品与下载信息。</p></noscript>
+    </div>
+    <section id="resources" class="resources-view" aria-labelledby="resources-title" hidden>
+      <h1 id="resources-title">收录的资源</h1>
+      <div class="resource-filters" hidden>
+        <label>搜索资源<input type="search" placeholder="标题、简介、标签或分类"></label>
+        <label>分类<select></select></label>
+      </div>
+      <div class="resource-topics" aria-label="搜索主题" hidden></div>
+      <p class="resource-status" role="status">正在加载资源…</p>
+      <div id="trackproject-resources" class="resource-grid"></div>
+    </section>
   </main>
 
   <footer class="shell site-footer">

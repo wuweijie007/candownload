@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "family-education", "label": "亲子教育", "subcategories": [] },
+    {
+      "id": "personal-interests", "label": "个人爱好",
+      "subcategories": [{ "id": "presentation", "label": "演示设计" }]
+    }
+  ],
+  "topics": [
+    { "id": "ppt-skill", "label": "PPT Skill" },
+    { "id": "ppt-workflow", "label": "PPT 制作流程" },
+    { "id": "ppt-template", "label": "PPT 模板" }
+  ],
+  "resources": []
+}

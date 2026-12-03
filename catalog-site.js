@@ -68,16 +68,19 @@ function showScreenshots(title,screenshots){
   controls.hidden=screenshots.length<2;select(0);dialog.showModal();
 }
 function navigation(){
-  const header=document.querySelector('.site-header'),nav=header.querySelector('.site-nav'),rail=document.querySelector('.project-rail'),list=rail.querySelector('.rail-links');
-  nav.replaceChildren();list.replaceChildren();
+  const header=document.querySelector('.site-header'),rail=document.querySelector('.project-rail'),list=rail.querySelector('.rail-links');
+  list.replaceChildren();
   const entries=[...stack.querySelectorAll(':scope > .project')].map(section=>{
-    const links=[nav,list].map(parent=>{const a=element('a','',section.querySelector('h2').textContent);a.href='#'+section.id;parent.append(a);return a;});return {section,links};
+    const link=element('a','',section.querySelector('h2').textContent);
+    link.href='#'+section.id;
+    list.append(link);
+    return {section,link};
   });rail.hidden=!entries.length;
   let scheduled=false;
   function update(){scheduled=false;const readingLine=Math.max(header.getBoundingClientRect().bottom+16,innerHeight*.35);let current=0;
     entries.forEach((entry,index)=>{if(entry.section.getBoundingClientRect().top<=readingLine)current=index;});
     if(scrollY>0&&document.documentElement.scrollHeight-innerHeight-scrollY<=2)current=entries.length-1;
-    entries.forEach((entry,index)=>entry.links.forEach(a=>{if(index===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}));
+    entries.forEach((entry,index)=>{if(index===current)entry.link.setAttribute('aria-current','location');else entry.link.removeAttribute('aria-current');});
     if(entries[current]){rail.dataset.current=entries[current].section.id;rail.style.setProperty('--rail-index',String(current));rail.style.setProperty('--rail-fill',getComputedStyle(entries[current].section).getPropertyValue('--wash'));}
   }
   const schedule=()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update);}};
@@ -95,6 +98,6 @@ async function boot(){
     const visible=catalog.products.filter(p=>p.visible===true&&/^[a-z0-9][a-z0-9-]{0,63}$/.test(p.id));
     stack.replaceChildren(...visible.map(p=>{const product={...p};const legacy=overrides[p.id];if(p.legacyOverrides!==false&&validRelease(legacy))product.releases=[legacy,...(p.releases||[]).filter(r=>r.platform!==legacy.platform)];return renderProject(product);}));
     navigation();interactions();document.documentElement.dataset.catalog='ready';
-  }catch{stack.replaceChildren(element('p','catalog-error','作品资料暂时无法加载，请稍后刷新。'));document.querySelector('.site-nav').replaceChildren();document.querySelector('.project-rail').hidden=true;document.documentElement.dataset.catalog='unavailable';}
+  }catch{stack.replaceChildren(element('p','catalog-error','作品资料暂时无法加载，请稍后刷新。'));document.querySelector('.project-rail').hidden=true;document.documentElement.dataset.catalog='unavailable';}
 }
 void boot();
