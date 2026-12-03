@@ -287,6 +287,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "704f6580-04e6-419e-8acc-40b3f87614e5",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "编程到底要不要学，是不是智商税",
+        "type": "video",
+        "url": "https://v.douyin.com/wfPO-w3lMTI/",
+        "categoryId": "family-education",
+        "tags": [
+          "编程"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
