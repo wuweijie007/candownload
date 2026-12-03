@@ -131,6 +131,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "5d33f897-c274-45fb-9b3c-db5c69d71c51",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "作业太多写不完的问题",
+        "type": "video",
+        "url": "https://v.douyin.com/twdug-thmjA/",
+        "categoryId": "family-education",
+        "tags": [
+          "作业太多"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
