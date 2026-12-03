@@ -244,6 +244,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "b22227fd-5a71-415c-94ff-bc24ed2a11c7",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "秒懂分数乘法可视化",
+        "type": "video",
+        "url": "https://v.douyin.com/B55tMWUkjko/",
+        "categoryId": "family-education",
+        "tags": [
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
