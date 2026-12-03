@@ -185,6 +185,20 @@
         "tags": [],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "08d1c767-7183-41d6-a861-32c6174f04a0",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "二年级数学思维拓展",
+        "type": "video",
+        "url": "https://v.douyin.com/rVu69Ie1iP8/",
+        "categoryId": "family-education",
+        "tags": [
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
