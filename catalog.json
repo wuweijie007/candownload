@@ -17,6 +17,7 @@
       "color": "#dc3476",
       "stage": "luodian",
       "visible": true,
+      "screenshots": [],
       "legacyOverrides": true,
       "releases": [
         {
@@ -50,6 +51,7 @@
       "color": "#5047c9",
       "stage": "paper",
       "visible": true,
+      "screenshots": [],
       "legacyOverrides": false,
       "releases": [
         {
@@ -96,6 +98,7 @@
       "color": "#5047c9",
       "stage": "hirc",
       "visible": false,
+      "screenshots": [],
       "legacyOverrides": true,
       "releases": [
         {
@@ -128,6 +131,7 @@
       "color": "#ac4c13",
       "stage": "family",
       "visible": true,
+      "screenshots": [],
       "legacyOverrides": false,
       "releases": [
         {
@@ -156,11 +160,12 @@
         "认读和手写生字"
       ],
       "icon": "",
-      "image": "",
+      "image": "assets/catalog/study/cover-249dc327fcc62afc5280e07d3ac9ee82a030f28bcfe01187493b3eb0e127cc1e.png",
       "theme": "green",
       "color": "#397744",
       "stage": "study",
       "visible": true,
+      "screenshots": [],
       "legacyOverrides": false,
       "releases": [
         {
