@@ -8,8 +8,12 @@ const categoryNavigation = view.querySelector('.resource-categories');
 const subcategoryNavigation = view.querySelector('.resource-subcategories');
 const topics = view.querySelector('.resource-topics');
 const nav = document.querySelector('.site-nav');
-const resourceTypes = { video: '视频', image: '图片', link: '链接', other: '其他' };
-const resourceIcons = { video: '▶', image: '▧', link: '↗', other: '◇' };
+const resourceTypes = new Map([
+  ['video', { label: '视频', icon: '▶', action: '打开视频' }],
+  ['image', { label: '图片', icon: '▧', action: '查看图片' }],
+  ['link', { label: '链接', icon: '↗', action: '打开链接' }],
+  ['other', { label: '其他资源', icon: '◇', action: '打开资源' }],
+]);
 const anchor = /^#resource-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 let categoryId = '';
 let subcategoryId = '';
@@ -32,16 +36,12 @@ function https(value) {
   return null;
 }
 
-function resourceIcon(type) {
-  const icon = element('span', resourceIcons[type] ?? resourceIcons.other, 'resource-icon');
-  icon.setAttribute('aria-hidden', 'true');
-  return icon;
-}
-
 function renderCard({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
   const card = element('article', undefined, 'resource-card');
   card.id = `resource-${resourceId}`;
   card.dataset.resourceRevision = String(resourceRevision);
+  const type = resourceTypes.get(resource.type) ?? resourceTypes.get('other');
+  card.dataset.type = resourceTypes.has(resource.type) ? resource.type : 'other';
   card.tabIndex = -1;
   const title = element('h2', resource.title);
   title.id = `${card.id}-title`;
@@ -52,17 +52,22 @@ function renderCard({ resourceId, resourceRevision, resource }, classification, 
     image.alt = '';
     image.loading = 'lazy';
     image.referrerPolicy = 'no-referrer';
-    image.addEventListener('error', () => image.replaceWith(resourceIcon(resource.type)), { once: true });
+    image.addEventListener('error', () => image.remove(), { once: true });
     image.setAttribute('src', cover);
     card.append(image);
-  } else {
-    card.append(resourceIcon(resource.type));
   }
   const body = element('div', undefined, 'resource-body');
-  body.append(element('p', [resourceTypes[resource.type], ...classification].filter(Boolean).join(' · '), 'resource-meta'), title);
+  const metadata = element('div', undefined, 'resource-meta');
+  const typeLabel = element('span', undefined, 'resource-type');
+  const icon = element('span', type.icon, 'resource-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  typeLabel.append(icon, element('span', type.label));
+  metadata.append(typeLabel);
+  if (classification.length) metadata.append(element('span', classification.join(' · '), 'resource-category'));
+  body.append(metadata, title);
   if (resource.summary) body.append(element('p', resource.summary, 'resource-summary'));
-  for (const labels of [resource.tags ?? [], selectedTopics]) {
-    if (!labels.length) continue;
+  const labels = [...new Set([...(resource.tags ?? []), ...selectedTopics])];
+  if (labels.length) {
     const tags = element('ul', undefined, 'resource-tags');
     tags.append(...labels.map(label => element('li', label)));
     body.append(tags);
@@ -70,9 +75,13 @@ function renderCard({ resourceId, resourceRevision, resource }, classification, 
   card.append(body);
   const url = https(resource.url);
   if (url) {
-    const link = element('a', '打开资源', 'button button-secondary');
+    const link = element('a', undefined, 'resource-link');
     link.setAttribute('href', url);
     link.rel = 'noreferrer';
+    link.setAttribute('aria-label', `${type.action}：${resource.title}`);
+    const arrow = element('span', '↗', 'resource-link-arrow');
+    arrow.setAttribute('aria-hidden', 'true');
+    link.append(element('span', type.action), arrow);
     card.append(link);
   }
   return card;
@@ -160,7 +169,7 @@ function render() {
   }
   matches.sort((a, b) => b.rank - a.rank);
   list.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderCard(entry, classification, tagged.map(topic => topic.label))));
-  status.textContent = matches.length ? '' : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
+  status.textContent = matches.length ? `${matches.length} 条资源` : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
   renderTopics(scoped, terms);
 }
 
