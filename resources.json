@@ -358,6 +358,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "887c6c2d-fd59-4480-b2bc-b021e19204d6",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "儿童英语绘本skill",
+        "type": "link",
+        "url": "https://x.com/Timojoy713/status/2127574608866132282?a=1rSFpKMI37fOuJsyDgY&s=19",
+        "categoryId": "personal-interests",
+        "tags": [
+          "英语绘本"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
