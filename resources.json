@@ -1,16 +1,51 @@
 {
   "schemaVersion": 1,
   "categories": [
-    { "id": "family-education", "label": "亲子教育", "subcategories": [] },
     {
-      "id": "personal-interests", "label": "个人爱好",
-      "subcategories": [{ "id": "presentation", "label": "演示设计" }]
+      "id": "family-education",
+      "label": "亲子教育",
+      "subcategories": []
+    },
+    {
+      "id": "personal-interests",
+      "label": "个人爱好",
+      "subcategories": [
+        {
+          "id": "presentation",
+          "label": "演示设计"
+        }
+      ]
     }
   ],
   "topics": [
-    { "id": "ppt-skill", "label": "PPT Skill" },
-    { "id": "ppt-workflow", "label": "PPT 制作流程" },
-    { "id": "ppt-template", "label": "PPT 模板" }
+    {
+      "id": "ppt-skill",
+      "label": "PPT Skill"
+    },
+    {
+      "id": "ppt-workflow",
+      "label": "PPT 制作流程"
+    },
+    {
+      "id": "ppt-template",
+      "label": "PPT 模板"
+    }
   ],
-  "resources": []
+  "resources": [
+    {
+      "resourceId": "e21e15a0-b4c7-4875-9c36-a21e0b22d8e5",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "一个口诀秒解正方体找对面",
+        "type": "video",
+        "url": "https://v.douyin.com/S-wB2iGvGXU/",
+        "categoryId": "family-education",
+        "tags": [
+          "贝杭教育",
+          "几何正面小号对面"
+        ],
+        "topicIds": []
+      }
+    }
+  ]
 }
