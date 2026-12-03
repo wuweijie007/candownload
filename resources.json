@@ -258,6 +258,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "f94ee69d-57fa-4bef-ab04-2ebe83e3468a",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "图形奥数题",
+        "type": "video",
+        "url": "https://v.douyin.com/RHyKg_cA5m8/",
+        "categoryId": "family-education",
+        "tags": [
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
