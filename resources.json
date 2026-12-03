@@ -468,6 +468,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "d32d4775-8dd1-4f01-9392-720c1083a2bc",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "vibe做动画又一个小众超牛的项目",
+        "type": "link",
+        "url": "https://v.douyin.com/S0g-yE7Goxs/",
+        "categoryId": "personal-interests",
+        "tags": [
+          "做动画"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
