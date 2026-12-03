@@ -344,6 +344,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "749a85e4-9901-4702-b03a-47c90dcf557c",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "数学习惯",
+        "type": "video",
+        "url": "https://v.douyin.com/3Ps8MS4ZQNc/",
+        "categoryId": "family-education",
+        "tags": [
+          "好习惯"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
