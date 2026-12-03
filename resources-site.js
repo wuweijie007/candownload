@@ -38,14 +38,14 @@ function resourceIcon(type) {
   return icon;
 }
 
-function renderRow({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
-  const row = element('article', undefined, 'resource-row');
-  row.id = `resource-${resourceId}`;
-  row.dataset.resourceRevision = String(resourceRevision);
-  row.tabIndex = -1;
+function renderCard({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
+  const card = element('article', undefined, 'resource-card');
+  card.id = `resource-${resourceId}`;
+  card.dataset.resourceRevision = String(resourceRevision);
+  card.tabIndex = -1;
   const title = element('h2', resource.title);
-  title.id = `${row.id}-title`;
-  row.setAttribute('aria-labelledby', title.id);
+  title.id = `${card.id}-title`;
+  card.setAttribute('aria-labelledby', title.id);
   const cover = https(resource.coverUrl);
   if (cover) {
     const image = element('img', undefined, 'resource-cover');
@@ -54,9 +54,9 @@ function renderRow({ resourceId, resourceRevision, resource }, classification, s
     image.referrerPolicy = 'no-referrer';
     image.addEventListener('error', () => image.replaceWith(resourceIcon(resource.type)), { once: true });
     image.setAttribute('src', cover);
-    row.append(image);
+    card.append(image);
   } else {
-    row.append(resourceIcon(resource.type));
+    card.append(resourceIcon(resource.type));
   }
   const body = element('div', undefined, 'resource-body');
   body.append(element('p', [resourceTypes[resource.type], ...classification].filter(Boolean).join(' · '), 'resource-meta'), title);
@@ -67,15 +67,15 @@ function renderRow({ resourceId, resourceRevision, resource }, classification, s
     tags.append(...labels.map(label => element('li', label)));
     body.append(tags);
   }
-  row.append(body);
+  card.append(body);
   const url = https(resource.url);
   if (url) {
     const link = element('a', '打开资源', 'button button-secondary');
     link.setAttribute('href', url);
     link.rel = 'noreferrer';
-    row.append(link);
+    card.append(link);
   }
-  return row;
+  return card;
 }
 
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase().replace(/\bpower\s*point\b/g, 'ppt').trim();
@@ -159,7 +159,7 @@ function render() {
     if (rank >= 0) matches.push({ entry, classification, tagged, rank });
   }
   matches.sort((a, b) => b.rank - a.rank);
-  list.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderRow(entry, classification, tagged.map(topic => topic.label))));
+  list.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderCard(entry, classification, tagged.map(topic => topic.label))));
   status.textContent = matches.length ? '' : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
   renderTopics(scoped, terms);
 }
