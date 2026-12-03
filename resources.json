@@ -301,6 +301,21 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "b7022dff-9631-47ef-92a0-2b8cfd30dd8d",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "一个回合原则高情商沟通技巧",
+        "type": "video",
+        "url": "https://v.douyin.com/7m2VWJJwoTc/",
+        "categoryId": "family-education",
+        "tags": [
+          "亲子沟通障碍"
+        ],
+        "topicIds": [],
+        "summary": "1.先讲对方想听的（共情）\n2.再讲对方听得进去的（理解）\n3.再讲你该讲的（表达需求）\n4.最后讲你想讲的（引起共鸣和反思）"
+      }
     }
   ]
 }
