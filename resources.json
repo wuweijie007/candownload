@@ -159,6 +159,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "02882fae-983f-4d6c-85a7-32e17ac6ee3e",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "小学生之间的交往技巧",
+        "type": "video",
+        "url": "https://v.douyin.com/l6TdAakzZ5Q/",
+        "categoryId": "family-education",
+        "tags": [
+          "同学交往"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
