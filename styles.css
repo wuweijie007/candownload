@@ -45,6 +45,10 @@ a { color: inherit; text-underline-offset: .25em; }
 .site-nav a:hover, .site-footer a:hover { color: var(--blue); text-decoration: underline; }
 .site-nav a[aria-current] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; }
 
+@media (min-width: 70rem) {
+  .header-inner { width: auto; margin-inline: 2.5rem 6.25rem; }
+}
+
 .resources-view { min-height: 56vh; padding: clamp(2.5rem, 6vw, 5.5rem) 0 2rem; }
 .resources-view > h1 { margin-bottom: 1.6rem; font-size: clamp(2rem, 4vw, 3.3rem); }
 .resource-filters { display: flex; flex-wrap: wrap; gap: 1rem; }
