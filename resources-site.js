@@ -1,6 +1,7 @@
 const view = document.querySelector('#resources');
 const portfolio = document.querySelector('#portfolio-view');
 const list = document.querySelector('#trackproject-resources');
+const rows = list.querySelector('tbody');
 const status = view.querySelector('[role="status"]');
 const searchPanel = view.querySelector('.resource-search');
 const search = searchPanel.querySelector('input');
@@ -9,10 +10,10 @@ const subcategoryNavigation = view.querySelector('.resource-subcategories');
 const topics = view.querySelector('.resource-topics');
 const nav = document.querySelector('.site-nav');
 const resourceTypes = new Map([
-  ['video', { label: '视频', icon: '▶', action: '打开视频' }],
-  ['image', { label: '图片', icon: '▧', action: '查看图片' }],
-  ['link', { label: '链接', icon: '↗', action: '打开链接' }],
-  ['other', { label: '其他资源', icon: '◇', action: '打开资源' }],
+  ['video', { label: '视频', action: '打开视频' }],
+  ['image', { label: '图片', action: '查看图片' }],
+  ['link', { label: '链接', action: '打开链接' }],
+  ['other', { label: '其他', action: '打开资源' }],
 ]);
 const anchor = /^#resource-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 let categoryId = '';
@@ -36,16 +37,17 @@ function https(value) {
   return null;
 }
 
-function renderCard({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
-  const card = element('article', undefined, 'resource-card');
-  card.id = `resource-${resourceId}`;
-  card.dataset.resourceRevision = String(resourceRevision);
-  const type = resourceTypes.get(resource.type) ?? resourceTypes.get('other');
-  card.dataset.type = resourceTypes.has(resource.type) ? resource.type : 'other';
-  card.tabIndex = -1;
-  const title = element('h2', resource.title);
-  title.id = `${card.id}-title`;
-  card.setAttribute('aria-labelledby', title.id);
+function renderResourceRow({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
+  const row = element('tr');
+  row.id = `resource-${resourceId}`;
+  row.dataset.resourceRevision = String(resourceRevision);
+  row.dataset.type = resourceTypes.has(resource.type) ? resource.type : 'other';
+  row.tabIndex = -1;
+  const type = resourceTypes.get(row.dataset.type);
+  const titleCell = element('th');
+  titleCell.scope = 'row';
+  const titleGroup = element('div', undefined, 'resource-title-group');
+  const title = element('div', undefined, 'resource-title');
   const cover = https(resource.coverUrl);
   if (cover) {
     const image = element('img', undefined, 'resource-cover');
@@ -54,25 +56,27 @@ function renderCard({ resourceId, resourceRevision, resource }, classification, 
     image.referrerPolicy = 'no-referrer';
     image.addEventListener('error', () => image.remove(), { once: true });
     image.setAttribute('src', cover);
-    card.append(image);
+    title.append(image);
   }
-  const body = element('div', undefined, 'resource-body');
-  const metadata = element('div', undefined, 'resource-meta');
-  const typeLabel = element('span', undefined, 'resource-type');
-  const icon = element('span', type.icon, 'resource-icon');
-  icon.setAttribute('aria-hidden', 'true');
-  typeLabel.append(icon, element('span', type.label));
-  metadata.append(typeLabel);
-  if (classification.length) metadata.append(element('span', classification.join(' · '), 'resource-category'));
-  body.append(metadata, title);
-  if (resource.summary) body.append(element('p', resource.summary, 'resource-summary'));
+  title.append(element('span', resource.title));
+  const category = classification.join(' / ');
+  titleGroup.append(title, element('div', [type.label, category].filter(Boolean).join(' · '), 'resource-compact-meta'));
+  if (resource.summary) titleGroup.append(element('p', resource.summary, 'resource-summary'));
+  const tagCell = element('td', undefined, 'resource-col-tags');
   const labels = [...new Set([...(resource.tags ?? []), ...selectedTopics])];
   if (labels.length) {
     const tags = element('ul', undefined, 'resource-tags');
     tags.append(...labels.map(label => element('li', label)));
-    body.append(tags);
+    tagCell.append(tags);
+    const compactTags = tags.cloneNode(true);
+    compactTags.classList.add('resource-compact-meta');
+    titleGroup.append(compactTags);
   }
-  card.append(body);
+  titleCell.append(titleGroup);
+  const typeCell = element('td', undefined, 'resource-col-type');
+  typeCell.append(element('span', type.label, 'resource-type'));
+  const categoryCell = element('td', category, 'resource-col-category');
+  const actionCell = element('td', undefined, 'resource-col-action');
   const url = https(resource.url);
   if (url) {
     const link = element('a', undefined, 'resource-link');
@@ -81,10 +85,11 @@ function renderCard({ resourceId, resourceRevision, resource }, classification, 
     link.setAttribute('aria-label', `${type.action}：${resource.title}`);
     const arrow = element('span', '↗', 'resource-link-arrow');
     arrow.setAttribute('aria-hidden', 'true');
-    link.append(element('span', type.action), arrow);
-    card.append(link);
+    link.append(element('span', '打开'), arrow);
+    actionCell.append(link);
   }
-  return card;
+  row.append(titleCell, typeCell, categoryCell, tagCell, actionCell);
+  return row;
 }
 
 const normalize = value => String(value ?? '').normalize('NFKC').toLocaleLowerCase().replace(/\bpower\s*point\b/g, 'ppt').trim();
@@ -168,7 +173,8 @@ function render() {
     if (rank >= 0) matches.push({ entry, classification, tagged, rank });
   }
   matches.sort((a, b) => b.rank - a.rank);
-  list.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderCard(entry, classification, tagged.map(topic => topic.label))));
+  rows.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderResourceRow(entry, classification, tagged.map(topic => topic.label))));
+  list.hidden = !matches.length;
   status.textContent = matches.length ? `${matches.length} 条资源` : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
   renderTopics(scoped, terms);
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="himine-version" content="1.0.12">
+  <meta name="himine-version" content="1.0.13">
   <meta name="description" content="浏览 HiMine 的独立作品，查看各平台版本与下载安装包。">
   <meta name="trackproject-resource-intake" content="v1 resources.json #resource-{resourceId}">
   <title>HiMine · 独立作品</title>
@@ -57,7 +57,20 @@
             <div class="resource-topics" role="group" aria-label="搜索主题" hidden></div>
           </div>
           <p class="resource-status" role="status">正在加载资源…</p>
-          <div id="trackproject-resources" class="resource-list"></div>
+          <div id="trackproject-resources" class="resource-list" hidden>
+            <table class="resource-table" aria-label="资源列表">
+              <thead>
+                <tr>
+                  <th scope="col">资源名称</th>
+                  <th scope="col" class="resource-col-type">类型</th>
+                  <th scope="col" class="resource-col-category">分类</th>
+                  <th scope="col" class="resource-col-tags">标签</th>
+                  <th scope="col" class="resource-col-action">入口</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
