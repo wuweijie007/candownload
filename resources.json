@@ -145,6 +145,20 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "99565075-e7b6-4143-a502-ea7441800e20",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "小学奥数思维训练",
+        "type": "video",
+        "url": "https://v.douyin.com/ZN-CQaETtEo/",
+        "categoryId": "family-education",
+        "tags": [
+          "小学奥数"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
