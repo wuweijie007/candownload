@@ -400,6 +400,18 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "6026a70d-38b2-49cc-9302-300f05b0cb36",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "电子贺卡",
+        "type": "link",
+        "url": "https://x.com/RachidSettas/status/2127084761378144578?a=A8U7wKkGMrfHlcBXFQc&s=19",
+        "categoryId": "personal-interests",
+        "tags": [],
+        "topicIds": []
+      }
     }
   ]
 }
