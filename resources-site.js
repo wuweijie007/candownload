@@ -198,7 +198,9 @@ async function load() {
     for (const { resource } of data.resources) {
       totals.set(resource.categoryId, (totals.get(resource.categoryId) ?? 0) + 1);
     }
+    const hasParentingReplacement = data.categories.some(entry => entry.id === 'category-3929aaed-fc35-42a7-933f-d7b0863cb5fe');
     const categories = data.categories.map(entry => ({ ...entry, count: totals.get(entry.id) ?? 0 }))
+      .filter(entry => entry.id !== 'family-education' || entry.count > 0 || !hasParentingReplacement)
       .sort((a, b) => b.count - a.count);
     const all = { id: '', label: '全部资源', count: data.resources.length };
     categoryNavigation.replaceChildren(...[all, ...categories].map(entry => filterButton(entry, categoryId, selectCategory)));
