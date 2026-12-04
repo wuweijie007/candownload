@@ -3,7 +3,27 @@
   "categories": [
     {
       "id": "category-e5d9c4ba-3469-47ad-accb-77a462455693",
-      "label": "学习资源",
+      "label": "英语资源",
+      "subcategories": []
+    },
+    {
+      "id": "category-3929aaed-fc35-42a7-933f-d7b0863cb5fe",
+      "label": "亲子教育",
+      "subcategories": []
+    },
+    {
+      "id": "category-d0dda35c-525f-4d18-b543-dacafe21e163",
+      "label": "AI资源",
+      "subcategories": []
+    },
+    {
+      "id": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+      "label": "数学资源",
+      "subcategories": []
+    },
+    {
+      "id": "category-18ee812f-743e-4a81-98fb-c33eb5d7eaff",
+      "label": "语文资源",
       "subcategories": []
     },
     {
