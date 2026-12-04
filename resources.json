@@ -507,6 +507,24 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "25bdd2b6-feb3-4253-a4d1-6dbded58967c",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Wow English TV｜Steve & Maggie 儿童英语动画",
+        "summary": "以 Steve 和 Maggie 的互动故事、歌曲及日常场景帮助儿童练习英语听力与口语。可从短片段开始，配合看图理解和简单复述。链接为品牌官方介绍。",
+        "type": "link",
+        "url": "https://steveandmaggie.com/pages/about-us",
+        "categoryId": "category-e5d9c4ba-3469-47ad-accb-77a462455693",
+        "tags": [
+          "儿童英语",
+          "英语启蒙",
+          "听力",
+          "动画"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
