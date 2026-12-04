@@ -525,6 +525,24 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "97cc28b0-258f-45b5-af25-725799cc626d",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Kimi 企业 AI 落地实践｜官方案例",
+        "summary": "Kimi 官方分享企业 Agent 落地实践，适合关注企业 AI 应用的读者参考。重点阅读真实业务问题、解决机制、应用边界及验证方式，不把个别案例的成效直接泛化。",
+        "type": "link",
+        "url": "https://www.kimi.com/news/kimi-best-practices-for-tech",
+        "categoryId": "category-d0dda35c-525f-4d18-b543-dacafe21e163",
+        "tags": [
+          "企业AI",
+          "Agent",
+          "AI落地",
+          "案例"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
