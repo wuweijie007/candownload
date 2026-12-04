@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="himine-version" content="1.0.14">
+  <meta name="description" content="My friend, be water. 拨开水面，找到 HiMine 留下的旧信。">
+  <title>找不到我 · HiMine</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/salvaged-envelope.png">
+  <link rel="preload" as="image" href="assets/sea-worn-letter.png">
+  <script src="water.js" defer></script>
+  <noscript><style>.find-me-page .find-me-stage .contact-card { opacity: 1; pointer-events: auto; }</style></noscript>
+</head>
+<body id="top" class="find-me-page" tabindex="-1">
+  <a class="skip-link" href="#contact">跳到联系方式</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="./">HiMine<span>.</span></a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="./#projects">作品</a>
+        <a href="./#resources">收录的资源</a>
+        <a href="contact.html" aria-current="page">找不到我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="find-me-stage">
+    <div class="water-pool" aria-hidden="true" hidden>
+      <canvas class="water-surface" hidden></canvas>
+    </div>
+    <div class="shell find-me-layout">
+      <header class="find-me-intro">
+        <h1 lang="en">My friend,<br><em>be water.</em></h1>
+        <p>水随境而变，自有它的流向。</p>
+      </header>
+      <div class="letter-area">
+        <a class="letter-retrieve button" href="#contact" hidden>拾起这封信 <span aria-hidden="true">↑</span></a>
+        <section id="contact" class="contact-card" aria-labelledby="contact-title" tabindex="-1">
+          <h2 id="contact-title">HiMine<span>.</span></h2>
+          <p class="contact-bio">做一些日常用得上的小工具。</p>
+          <dl class="contact-channels">
+            <div>
+              <dt>抖音</dt>
+              <dd id="contact-douyin">
+                <span class="contact-account">碳基生命n号</span>
+                <span class="contact-handle">96310599174</span>
+              </dd>
+            </div>
+            <div>
+              <dt>邮箱</dt>
+              <dd id="contact-email"><a href="mailto:wuweijie618@gmail.com">wuweijie618@gmail.com</a></dd>
+            </div>
+          </dl>
+          <a class="contact-feedback" href="https://github.com/wuweijie007/candownload/issues">GitHub 公开反馈 <span aria-hidden="true">↗</span></a>
+          <a class="contact-close" href="#top" aria-label="合上信笺"><span aria-hidden="true">×</span></a>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

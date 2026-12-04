@@ -40,8 +40,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .wordmark { font-size: 1.55rem; line-height: 1.2; font-weight: 850; letter-spacing: -.07em; text-decoration: none; white-space: nowrap; }
 .wordmark span { color: var(--pink); }
 .site-nav { display: flex; align-items: center; gap: .4rem clamp(.8rem, 2.1vw, 1.6rem); flex-wrap: wrap; justify-content: flex-end; }
-.site-nav :is(a, .nav-placeholder) { font-size: .88rem; line-height: 1.3; font-weight: 650; text-decoration: none; white-space: nowrap; }
-.site-nav :is(a, .nav-placeholder) { color: var(--muted); }
+.site-nav a { font-size: .88rem; line-height: 1.3; font-weight: 650; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .site-nav a:hover, .site-footer a:hover { color: var(--blue); text-decoration: underline; }
 .site-nav a[aria-current] { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; }
 
@@ -371,7 +370,7 @@ dialog img { margin-inline: auto; }
   .shell { width: calc(100% - 2rem); }
   .header-inner { min-height: 3.6rem; }
   .site-nav { column-gap: .68rem; }
-  .site-nav :is(a, .nav-placeholder) { font-size: .82rem; }
+  .site-nav a { font-size: .82rem; }
   .wordmark { font-size: 1.35rem; }
   .intro { padding: 3.8rem 0 3rem; }
   .project { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
@@ -405,3 +404,193 @@ dialog img { margin-inline: auto; }
 .screenshot-view { margin: 0; }
 .screenshot-view img { display: block; max-width: 100%; max-height: 72vh; object-fit: contain; margin-inline: auto; }
 .screenshot-view figcaption { margin-top: .75rem; font-size: .9rem; line-height: 1.7; text-align: center; }
+
+.find-me-page {
+  --lake-dark: #061c24;
+  --lake-text: #f6f4e7;
+  --lake-mint: #bde7d2;
+  background: var(--lake-dark);
+  color: var(--lake-text);
+}
+.find-me-page :focus-visible { outline-color: var(--lake-mint); }
+.find-me-page .skip-link { color: var(--lake-dark); }
+.find-me-page .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(180deg, #051b25c9, #051b2500);
+  border: 0;
+  backdrop-filter: none;
+}
+.find-me-page .site-nav a { color: #edf3e9; }
+.find-me-page .site-nav a[aria-current],
+.find-me-page .site-nav a:hover,
+.find-me-page .wordmark span { color: var(--lake-mint); }
+
+.find-me-stage {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 77% 24%, #237060a3, transparent 60%),
+    linear-gradient(145deg, #102f3a, var(--lake-dark) 68%, #0d3638);
+}
+.water-pool, .water-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.water-pool::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #061c2470 0%, #061c2418 57%, transparent 85%);
+  pointer-events: none;
+  content: "";
+}
+.water-surface { touch-action: none; }
+.find-me-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 5rem);
+  min-height: inherit;
+  padding-block: clamp(5.75rem, 13vh, 9rem) clamp(2rem, 8vh, 6rem);
+  pointer-events: none;
+}
+.find-me-intro h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.9rem, 8vw, 8.5rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .96;
+  text-shadow: 0 4px 30px #031d2b70;
+}
+.find-me-intro h1 em { color: var(--lake-mint); font-weight: inherit; }
+.find-me-intro p { margin-top: 1.45rem; color: #e1eee5; line-height: 1.55; }
+
+.letter-area {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 26rem);
+}
+.letter-retrieve {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: .25rem;
+  transform: translate(-50%, 100%);
+  gap: .7rem;
+  border-color: #b7a486a8;
+  background: #241c17ea;
+  color: #f5e9d0;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.letter-retrieve:hover { background: #493225; }
+.letter-area:has(.contact-card:is(:target, :focus-within)) .letter-retrieve { visibility: hidden; }
+.contact-card {
+  --letter-paper: #e8d5ae url("assets/sea-worn-letter.png") center / 100% 100%;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: clamp(1.35rem, 3.2vw, 2.5rem);
+  color: #38271f;
+  pointer-events: auto;
+  scroll-margin-top: 1rem;
+}
+.contact-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--letter-paper);
+  box-shadow: 0 .35rem 1.3rem #010e168c;
+  border-radius: 3px 11px 4px 7px / 9px 3px 8px 2px;
+  content: "";
+}
+.find-me-stage:where(:not(.water-fallback)) .contact-card:where(:not(:target):not(:focus-within)) {
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-card:focus-visible { outline: none; }
+.contact-card :focus-visible { outline-color: #9c5b36; }
+.contact-card h2 {
+  padding-inline-end: 2rem;
+  font: italic 400 clamp(2.45rem, 4.4vw, 3.65rem)/1.02 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+.contact-card h2 span { color: #873f2c; }
+.contact-bio { margin-top: .52rem; color: #503c30; font-size: .9rem; line-height: 1.65; }
+.contact-channels {
+  display: grid;
+  gap: .72rem;
+  margin: 1.12rem 0 0;
+  padding-top: .95rem;
+  border-top: 1px solid #75523b63;
+}
+.contact-channels > div {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .7rem;
+}
+.contact-channels dt { color: #644530; font-size: .84rem; font-weight: 650; line-height: 1.5; }
+.contact-channels dd { min-width: 0; margin: 0; font-size: .94rem; line-height: 1.5; overflow-wrap: anywhere; }
+.contact-account, .contact-handle { display: block; }
+.contact-handle { color: #644b39; font-size: .85rem; font-variant-numeric: oldstyle-nums; }
+.contact-channels dd a { display: inline-block; max-width: 100%; }
+.contact-card a:hover { color: #863922; }
+.contact-feedback {
+  display: inline-block;
+  margin-top: .95rem;
+  color: #644530;
+  font-size: .8rem;
+  line-height: 1.5;
+}
+.contact-close {
+  display: none;
+  position: absolute;
+  inset-block-start: .55rem;
+  inset-inline-end: .55rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  place-items: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+.water-active .contact-card:is(:target, :focus-within) .contact-close { display: grid; }
+.contact-close:hover { background: #a7824f32; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-active .contact-card:is(:target, :focus-within) {
+    opacity: var(--paper-opacity, 0);
+    transform: translate(var(--float-x, 0px), var(--float-y, 0px))
+      rotate(var(--float-roll, -.02rad));
+  }
+  .water-active .contact-card:is(:target, :focus-within)::before {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 47rem) {
+  .find-me-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(1.6rem, 6vh, 3.55rem);
+    padding-block: 5.5rem 3.3rem;
+  }
+  .find-me-intro h1 { font-size: clamp(3.4rem, 12vw, 5.5rem); }
+  .find-me-intro p { margin-top: 1.05rem; }
+  .letter-area { justify-self: center; }
+  .water-pool::after { background: linear-gradient(180deg, #061c246e, transparent 67%); }
+}
+@media (max-height: 42rem) and (max-width: 47rem) {
+  .water-surface { touch-action: pan-y; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .water-pool { display: none; }
+  .find-me-page .contact-card { opacity: 1; pointer-events: auto; }
+}
