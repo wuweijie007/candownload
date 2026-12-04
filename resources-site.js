@@ -37,13 +37,14 @@ function https(value) {
   return null;
 }
 
-function renderResourceRow({ resourceId, resourceRevision, resource }, classification, selectedTopics) {
+function renderResourceRow({ resourceId, resourceRevision, resource }, classification, selectedTopics, position) {
   const row = element('tr');
   row.id = `resource-${resourceId}`;
   row.dataset.resourceRevision = String(resourceRevision);
   row.dataset.type = resourceTypes.has(resource.type) ? resource.type : 'other';
   row.tabIndex = -1;
   const type = resourceTypes.get(row.dataset.type);
+  const indexCell = element('td', String(position), 'resource-col-index');
   const titleCell = element('th');
   titleCell.scope = 'row';
   const titleGroup = element('div', undefined, 'resource-title-group');
@@ -88,7 +89,7 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
     link.append(element('span', '打开'), arrow);
     actionCell.append(link);
   }
-  row.append(titleCell, typeCell, categoryCell, tagCell, actionCell);
+  row.append(indexCell, titleCell, typeCell, categoryCell, tagCell, actionCell);
   return row;
 }
 
@@ -106,6 +107,12 @@ function filterButton(entry, activeId, select) {
   const button = element('button', entry.label);
   button.type = 'button';
   button.value = entry.id;
+  if (entry.count !== undefined) {
+    const count = element('span', String(entry.count), 'resource-category-count');
+    count.setAttribute('aria-hidden', 'true');
+    button.replaceChildren(element('span', entry.label, 'resource-category-name'), count);
+    button.setAttribute('aria-label', `${entry.label}，${entry.count} 条资源`);
+  }
   button.setAttribute('aria-pressed', String(entry.id === activeId));
   button.addEventListener('click', () => select(entry.id));
   return button;
@@ -173,7 +180,8 @@ function render() {
     if (rank >= 0) matches.push({ entry, classification, tagged, rank });
   }
   matches.sort((a, b) => b.rank - a.rank);
-  rows.replaceChildren(...matches.map(({ entry, classification, tagged }) => renderResourceRow(entry, classification, tagged.map(topic => topic.label))));
+  rows.replaceChildren(...matches.map(({ entry, classification, tagged }, index) =>
+    renderResourceRow(entry, classification, tagged.map(topic => topic.label), index + 1)));
   list.hidden = !matches.length;
   status.textContent = matches.length ? `${matches.length} 条资源` : documentData.resources.length ? '没有符合条件的资源。' : '暂时还没有收录的资源。';
   renderTopics(scoped, terms);
@@ -186,7 +194,14 @@ async function load() {
     const data = await response.json();
     if (data.schemaVersion !== 1 || !['categories', 'topics', 'resources'].every(key => Array.isArray(data[key]))) throw new Error('Invalid resources');
     documentData = data;
-    categoryNavigation.replaceChildren(...[{ id: '', label: '全部资源' }, ...data.categories].map(entry => filterButton(entry, categoryId, selectCategory)));
+    const totals = new Map();
+    for (const { resource } of data.resources) {
+      totals.set(resource.categoryId, (totals.get(resource.categoryId) ?? 0) + 1);
+    }
+    const categories = data.categories.map(entry => ({ ...entry, count: totals.get(entry.id) ?? 0 }))
+      .sort((a, b) => b.count - a.count);
+    const all = { id: '', label: '全部资源', count: data.resources.length };
+    categoryNavigation.replaceChildren(...[all, ...categories].map(entry => filterButton(entry, categoryId, selectCategory)));
     categoryNavigation.hidden = !data.categories.length;
     searchPanel.hidden = !data.resources.length;
     selectCategory(categoryId, subcategoryId);
