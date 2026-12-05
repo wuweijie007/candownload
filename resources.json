@@ -543,6 +543,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "397a510e-d297-46e4-881b-778a77722135",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "NRICH",
+        "summary": "分年龄的数感、加减、规律探究；适合按年龄选择数学思维题。",
+        "type": "link",
+        "url": "https://nrich.maths.org/number-primary-students",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "小学数学",
+          "思维题",
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
