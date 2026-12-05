@@ -577,6 +577,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "52e4a440-9d08-411d-8527-6e8887ed2d2c",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Bedtime Math",
+        "summary": "每日生活情境数学题，适合亲子共同阅读和解题。",
+        "type": "link",
+        "url": "https://bedtimemath.org/daily-math/",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "亲子数学",
+          "应用题",
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
