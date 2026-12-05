@@ -663,6 +663,24 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "b3a5f8d8-2dfe-4dfe-8995-91955804eb56",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Papercraft｜立体纸艺交互动画 Skill",
+        "summary": "面向 AI 编码助手的纸艺风格技能，可用于构建交互场景、网页、游戏和动画，适合数学概念演示与科普可视化。无需手动制作传统3D模型，底层仍可采用 Three.js。功能依据项目说明，尚未实测。",
+        "type": "link",
+        "url": "https://github.com/xikhar/papercraft",
+        "categoryId": "category-d0dda35c-525f-4d18-b543-dacafe21e163",
+        "tags": [
+          "AI Skill",
+          "纸艺动画",
+          "科普动画",
+          "交互设计"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
