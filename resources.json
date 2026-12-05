@@ -645,6 +645,24 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "d46a7e3e-48e7-41f4-b787-ed5d10ebc81d",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Lemo-Animi｜AI 定格动画制作 Skill",
+        "summary": "利用 AI 生成图像素材，再通过代码逐帧合成定格动画，支持黏土、纸艺、毛毡等风格及音效，适用于儿童科普和故事短片。功能依据项目说明，尚未实测。",
+        "type": "link",
+        "url": "https://github.com/lemomo-ai/lemo-animi",
+        "categoryId": "category-d0dda35c-525f-4d18-b543-dacafe21e163",
+        "tags": [
+          "AI Skill",
+          "定格动画",
+          "科普动画",
+          "短片制作"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
