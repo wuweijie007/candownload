@@ -37,6 +37,29 @@ function https(value) {
   return null;
 }
 
+function renderNote(summary, compact = false) {
+  const note = element('p', summary || '—', 'resource-note');
+  if (!summary) return note;
+
+  const previewText = summary.replace(/\s+/g, ' ').trim();
+  const characters = Array.from(previewText);
+  const isLong = characters.length > 48 || summary.trim().split(/\r\n?|\n/).length > 2;
+  if (!compact && !isLong) return note;
+
+  const details = element('details', undefined, 'resource-note-details');
+  const toggle = element('summary', undefined, 'resource-note-toggle');
+  if (!compact) {
+    const preview = characters.length > 48 ? `${characters.slice(0, 48).join('').trimEnd()}…` : previewText;
+    toggle.append(element('span', preview, 'resource-note resource-note-preview'));
+  }
+  toggle.append(
+    element('span', compact ? '查看备注' : '展开备注', 'resource-note-expand'),
+    element('span', '收起备注', 'resource-note-collapse'),
+  );
+  details.append(toggle, note);
+  return details;
+}
+
 function renderResourceRow({ resourceId, resourceRevision, resource }, classification, selectedTopics, position) {
   const row = element('tr');
   row.id = `resource-${resourceId}`;
@@ -62,7 +85,6 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
   title.append(element('span', resource.title));
   const category = classification.join(' / ');
   titleGroup.append(title, element('div', [type.label, category].filter(Boolean).join(' · '), 'resource-compact-meta'));
-  if (resource.summary) titleGroup.append(element('p', resource.summary, 'resource-summary'));
   const tagCell = element('td', undefined, 'resource-col-tags');
   const labels = [...new Set([...(resource.tags ?? []), ...selectedTopics])];
   if (labels.length) {
@@ -73,10 +95,16 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
     compactTags.classList.add('resource-compact-meta');
     titleGroup.append(compactTags);
   }
+  const summary = typeof resource.summary === 'string' && resource.summary.trim() ? resource.summary : '';
+  const compactNote = renderNote(summary, true);
+  compactNote.classList.add('resource-compact-note');
+  titleGroup.append(compactNote);
   titleCell.append(titleGroup);
   const typeCell = element('td', undefined, 'resource-col-type');
   typeCell.append(element('span', type.label, 'resource-type'));
   const categoryCell = element('td', category, 'resource-col-category');
+  const noteCell = element('td', undefined, 'resource-col-note');
+  noteCell.append(renderNote(summary));
   const actionCell = element('td', undefined, 'resource-col-action');
   const url = https(resource.url);
   if (url) {
@@ -89,7 +117,7 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
     link.append(element('span', '打开'), arrow);
     actionCell.append(link);
   }
-  row.append(indexCell, titleCell, typeCell, categoryCell, tagCell, actionCell);
+  row.append(indexCell, titleCell, typeCell, categoryCell, tagCell, noteCell, actionCell);
   return row;
 }
 
