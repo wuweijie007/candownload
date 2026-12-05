@@ -611,6 +611,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "7f6b52da-fdd1-4427-a314-ac6c982e2564",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Oxford Owl",
+        "summary": "3–11 岁免费电子书，注册后阅读；适合分级阅读。",
+        "type": "link",
+        "url": "https://home.oxfordowl.co.uk/reading/free-ebooks/",
+        "categoryId": "category-e5d9c4ba-3469-47ad-accb-77a462455693",
+        "tags": [
+          "牛津树",
+          "分级阅读",
+          "英语阅读"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
