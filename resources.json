@@ -560,6 +560,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "d9fc14a1-b3bb-46b4-ade7-7efa3fc472c7",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Math Playground",
+        "summary": "一年级互动数学游戏；适合练习加减法与数学思维。",
+        "type": "link",
+        "url": "https://www.mathplayground.com/grade_1_games.html",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "加减法",
+          "数学游戏",
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
