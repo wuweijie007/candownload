@@ -628,6 +628,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "9745e386-172d-44e1-85c9-fc355ee9fa7a",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Unite for Literacy",
+        "summary": "在线绘本和多语言朗读，适合亲子共读。",
+        "type": "link",
+        "url": "https://www.uniteforliteracy.com/free-books-online/home",
+        "categoryId": "category-e5d9c4ba-3469-47ad-accb-77a462455693",
+        "tags": [
+          "有声绘本",
+          "亲子共读",
+          "英语阅读"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
