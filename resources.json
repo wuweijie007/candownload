@@ -594,6 +594,23 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "5f6c1a15-e3fc-4284-8ba3-05b05cc86c66",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "Storyline Online",
+        "summary": "英语绘本朗读视频，适合英语启蒙和听力练习。",
+        "type": "link",
+        "url": "https://storylineonline.net/",
+        "categoryId": "category-e5d9c4ba-3469-47ad-accb-77a462455693",
+        "tags": [
+          "英语启蒙",
+          "听力",
+          "绘本"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
