@@ -1,0 +1,27 @@
+function workReviewIcon(type){const paths={chat:'<path d="M9 9h30v24H24l-10 8v-8H9z"/><path d="M17 18h14m-14 7h9"/>',judge:'<path d="M12 10h24v28H12zM18 19h12m-12 7 4 4 9-10"/>',pen:'<path d="m11 36 3-11L32 7l9 9-18 18-12 2zm5-13 9 9M9 42h30"/>',hand:'<path d="M19 28V11a4 4 0 0 1 8 0v14l4-7 6 4 4 9-5 11H21L10 31a4 4 0 0 1 5-6l4 3zM9 11l-4-3m29 3 4-3M23 2v-2"/>'};return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[type]+'</svg>'}
+let workCatalog=[],workReviewState=null;
+function configureWorkReview(pages){
+ workCatalog=[{title:'基础课件',className:'work-image',note:'基础请求的编排样例，不是真实模型测试结果。',view:()=>'<img class="work-sample-image" src="assets/sample0.jpg" alt="基础请求课件样例">'},
+ {title:'教学组织',className:'work-image',note:'原02阶段的教学组织样例，现归入完整表达成果。',view:()=>'<img class="work-sample-image" src="assets/sample1.jpg" alt="带着问题找秋天，教学组织样例">'},
+ ...pages.map((p,i)=>({...p,title:['设计要求','绘本 · 森林','绘本 · 果园','交互要求','叶子观察','果实分类','四季变化'][i]}))];
+}
+function workComparisonView(){return '<section class="work-comparison-layout">'+label('同主题演示样例 / 秋天的秘密')+'<h2>同一个任务，两种表达。</h2><div class="work-comparison-pair"><section><div class="work-pair-art"><img src="assets/sample0.jpg" alt="基础请求的课件样例"></div><div class="work-pair-caption"><span>01</span><h3>基础请求</h3></div><p class="work-pair-tags"><span>'+workReviewIcon('chat')+'只给主题</span></p><div class="work-pair-actions"><button data-work-prompt="basic">完整提示词 ↗</button><button class="work-primary" data-work-open="0">查阅作品 ↗</button></div></section><section class="work-complete"><div class="work-pair-art work-double"><img src="assets/sample2.jpg" alt="绘本风格样例"><img src="assets/sample3.jpg" alt="可交互的叶子观察样例"></div><div class="work-pair-caption"><span>02</span><h3>完整表达</h3></div><p class="work-pair-tags"><span>'+workReviewIcon('judge')+'教学</span><span>'+workReviewIcon('pen')+'设计</span><span>'+workReviewIcon('hand')+'交互</span></p><div class="work-pair-actions"><button data-work-prompt="complete">完整提示词 ↗</button><button class="work-primary" data-work-open="3">查阅作品 ↗</button></div></section></div><div class="work-comparison-foot"><span>演示样例 · 非模型对照测试</span><button data-work-open="1">全部作品 <i>↗</i></button></div></section>'}
+function workReviewPaint(){const item=workCatalog[workReviewState.index],s=document.querySelector('#slide');s.className='work-review-mode';s.innerHTML='<div class="work-review-head"><b>HiMine<span>.</span></b><span>《秋天的秘密》 / 作品查阅</span><button data-work-close>返回演示 ×</button></div><article id="workContent" class="'+item.className+'">'+item.view()+'</article><div class="work-review-dock"><div class="work-review-tabs" role="group" aria-label="查阅作品">'+workCatalog.map((v,i)=>'<button data-work-item="'+i+'" aria-pressed="'+(workReviewState.index===i)+'">'+v.title+'</button>').join('')+'</div><button data-work-motion>'+(reduced?'动效减弱':'动效开启')+'</button><button data-work-full>全屏</button><button data-work-prev '+(workReviewState.index===0?'disabled':'')+' aria-label="上一件作品">←</button><button data-work-next '+(workReviewState.index===workCatalog.length-1?'disabled':'')+' aria-label="下一件作品">→</button></div>';
+ if(item.view===fourSeasons)updateSeason();
+ if(item.title==='绘本 · 森林')document.querySelector('#workContent').insertAdjacentHTML('beforeend','<span class="falling">'+leafArt(1)+'</span>');
+}
+function openWorkReview(index){workReviewState={index:Number(index),returnPage:page};workReviewPaint();document.querySelector('[data-work-close]').focus({preventScroll:true})}
+function workReviewGo(delta){workReviewState.index=Math.max(0,Math.min(workCatalog.length-1,workReviewState.index+delta));workReviewPaint()}
+function closeWorkReview(){if(!workReviewState)return;const returnPage=workReviewState.returnPage;workReviewState=null;page=returnPage;paint();document.querySelector('[data-work-open="3"]')?.focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+ const open=e.target.closest('[data-work-open]'),item=e.target.closest('[data-work-item]'),prompt=e.target.closest('[data-work-prompt]');
+ if(open)openWorkReview(open.dataset.workOpen);
+ if(item&&workReviewState){workReviewState.index=+item.dataset.workItem;workReviewPaint()}
+ if(e.target.closest('[data-work-close]'))closeWorkReview();
+ if(e.target.closest('[data-work-prev]')&&workReviewState)workReviewGo(-1);
+ if(e.target.closest('[data-work-next]')&&workReviewState)workReviewGo(1);
+ if(e.target.closest('[data-work-full]'))document.querySelector('#full').click();
+ if(e.target.closest('[data-work-motion]')){reduced=!reduced;motion();workReviewPaint()}
+ if(prompt){const complete=prompt.dataset.workPrompt==='complete';modal(complete?'完整表达 · 合并原02、03、04':'基础请求 · 完整提示词','<div class="work-prompt-text"><p>'+(complete?prompts[3]:prompts[0])+'</p><small>同主题编排样例，非模型测试记录。</small></div>')}
+});
+document.addEventListener('keydown',e=>{if(!workReviewState||document.querySelector('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();if(k==='escape'){e.preventDefault();e.stopImmediatePropagation();closeWorkReview()}else if(k==='g'){e.preventDefault();e.stopImmediatePropagation();document.querySelector('[data-work-item="'+workReviewState.index+'"]').focus()}else if(k==='n'){e.preventDefault();e.stopImmediatePropagation();modal('作品说明 · '+workCatalog[workReviewState.index].title,'<p>'+workCatalog[workReviewState.index].note+'</p>')}},true);

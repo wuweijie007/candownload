@@ -1,0 +1,7 @@
+/* Shared dark styling for the knowledge overview and case slides 06–09. Shared navigation retains its original layout. */
+#stage:has(article.kbv){background:#0b1418;color:#eaece5}
+#stage:has(article.kbv) header,#stage:has(article.kbv) footer{border-color:#344044}
+#stage:has(article.kbv) #meter{background:linear-gradient(to right,#d1b276 var(--progress),#354046 var(--progress))}
+#stage:has(article.kbv) nav button:hover{background:#263235}
+#stage:has(article.kbv) header b span,#stage:has(article.kbv) .counter strong{color:#d8b477}
+article.kbv{padding:0;background:radial-gradient(ellipse at 48% 43%,#17282b 0%,#0d181d 46%,#0b1418 84%);color:#eaece5}

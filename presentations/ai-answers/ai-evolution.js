@@ -1,0 +1,36 @@
+const evolutionPhases=[
+ ['1956—2000年代','传统 AI','会判断','judge'],
+ ['2000—2016','机器学习','会识别','eye'],
+ ['2017—2022','AIGC','会创作','pen'],
+ ['2023—2024','多模态与推理','会理解','mind'],
+ ['2025—2026','智能体','会执行','agent']
+];
+function evolutionIcon(type){
+ const paths={
+  human:'<circle cx="24" cy="15" r="7"/><path d="M10 41v-5a14 14 0 0 1 28 0v5"/>',
+  judge:'<path d="M12 10h24v28H12zM18 19h12m-12 7 4 4 9-10"/>',
+  eye:'<path d="M5 24s7-12 19-12 19 12 19 12-7 12-19 12S5 24 5 24z"/><circle cx="24" cy="24" r="5"/>',
+  pen:'<path d="m11 36 3-11L32 7l9 9-18 18-12 2zm5-13 9 9M9 42h30"/>',
+  mind:'<path d="M13 33V16l11-6 11 6v17l-11 6-11-6zm0-17 11 8 11-8M24 24v15"/>',
+  agent:'<rect x="9" y="12" width="30" height="26" rx="10"/><path d="M24 6v6M16 24h1m14 0h1M19 31h10"/>',
+  code:'<path d="m17 13-11 11 11 11m14-22 11 11-11 11M28 8l-8 32"/>',
+  check:'<path d="m10 25 9 9 20-22"/><circle cx="24" cy="24" r="20"/>',
+  design:'<rect x="7" y="8" width="34" height="32" rx="5"/><path d="M7 18h34M19 18v22"/>',
+  test:'<path d="m18 7 12 0m-9 0v13L9 38q-1 3 3 3h24q4 0 3-3L27 20V7M16 30h16"/>',
+  team:'<circle cx="24" cy="12" r="5"/><circle cx="11" cy="31" r="5"/><circle cx="37" cy="31" r="5"/><path d="M22 17 13 26m13-9 9 9M16 31h16"/>'
+ };
+ return '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[type]+'</svg>';
+}
+function evolutionBrand(file,name){return '<span class="e-brand"><img src="assets/evolution/'+file+'" alt="">'+name+'</span>'}
+function evolutionPerson(text,type,x,delay,cl=''){return '<div class="e-task e-beat '+cl+'" style="left:'+x+'px;--at:'+delay+'s"><span class="e-task-icon">'+evolutionIcon(type)+'</span><b>'+text+'</b></div>'}
+function evolutionWire(path,delay,cl=''){return '<path class="e-wire e-beat '+cl+'" style="--at:'+delay+'s" d="'+path+'" marker-end="url(#e-arrow)"/>'}
+function aiEvolutionView(){return '<section class="evolution-stage"><h2>AI 的进化：从工具到团队</h2><div class="e-controls"><button data-e-control="pause">暂停动效</button><button data-e-control="replay">重播</button><button data-e-control="all">完整显示</button><button data-e-control="sources">依据</button></div>'+
+ '<div class="e-timeline"><svg class="e-timeline-wires" viewBox="0 0 1456 240" aria-hidden="true"><path class="e-track" d="M66 67H974"/><path class="e-track e-beat e-grown" style="--at:0s" d="M66 67H974"/>'+evolutionWire('M974 67C1035 67 1025 44 1084 44',6,'e-branch')+evolutionWire('M974 67C1035 67 1025 166 1084 166',6.4,'e-branch')+'</svg>'+evolutionPhases.map((p,i)=>'<div class="e-era e-beat" style="left:'+(i*211)+'px;--at:'+(i*1.05)+'s"><time>'+p[0]+'</time><div class="e-era-icon">'+evolutionIcon(p[3])+'</div><h3>'+p[1]+'</h3><strong>'+p[2]+'</strong>'+(i===4?'<div class="e-era-products">'+evolutionBrand('workbuddy.svg','WorkBuddy')+evolutionBrand('wukong.png','钉钉悟空')+'</div>':'')+'</div>').join('')+
+ '<div class="e-future-label e-beat" style="--at:5.6s">未来 6—12 个月 <b>趋势展望</b></div><section class="e-trend e-personal e-beat" style="--at:6s"><h3>个人智能体 <em>更懂你</em></h3><p>长期记忆 · 主动服务</p><div class="e-brands">'+evolutionBrand('chatgpt.svg','ChatGPT Dot')+evolutionBrand('meta.svg','Meta Muse')+evolutionBrand('doubao.png','豆包小豆')+'</div></section><section class="e-trend e-orchestration e-beat" style="--at:6.4s"><h3>智能体编排 <em>更会协作</em></h3><p>跨模型调度 · 专业分工 · 并行执行</p><div class="e-brands">'+evolutionBrand('orca.png','Orca')+'</div></section></div>'+
+ '<div class="e-comparison-heading"><h3>同样是研发一款 App</h3><span>能力演进示意 · 阶段交叠，非技术诞生年份</span></div>'+
+ '<div class="e-workflow e-past e-beat" style="top:393px;--at:8s"><div class="e-row-label"><span>过去</span><b>AIGC</b></div><svg viewBox="0 0 1456 76" aria-hidden="true"><defs><marker id="e-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2 8 5 2 8" fill="none" stroke="#a3b594" stroke-width="1.6"/></marker></defs>'+evolutionWire('M420 38H585',8.5)+evolutionWire('M835 38H1005',9)+evolutionWire('M1035 65C835 81 605 81 400 65',9.5,'e-loop')+'</svg>'+evolutionPerson('人逐项提问','human',185,8.2)+evolutionPerson('AI 生成代码','code',605,8.8)+evolutionPerson('人整合调试','human',1025,9.4)+'</div>'+
+ '<div class="e-workflow e-today e-beat" style="top:479px;--at:10s"><div class="e-row-label"><span>今天</span><b>Agent</b></div><svg viewBox="0 0 1456 76" aria-hidden="true">'+evolutionWire('M420 38H585',10.6)+evolutionWire('M860 38H1005',11.2)+'</svg>'+evolutionPerson('人提出需求','human',185,10.2)+evolutionPerson('AI 开发与测试','agent',605,10.8)+evolutionPerson('人验收','check',1025,11.4)+'</div>'+
+ '<div class="e-workflow e-fleet e-beat" style="top:565px;--at:12s"><div class="e-row-label"><span>未来 <small>趋势展望</small></span><b>多智能体编排</b></div><svg viewBox="0 0 1456 100" aria-hidden="true">'+evolutionWire('M365 50H405',12.3)+['M690 50C745 50 745 23 797 23','M690 50C745 50 745 77 797 77','M690 50C800 50 835 23 954 23','M690 50C800 50 835 77 954 77'].map(d=>evolutionWire(d,13,'e-parallel')).join('')+['M949 23C1110 23 1100 50 1129 50','M949 77C1110 77 1100 50 1129 50','M1106 23C1120 23 1120 50 1129 50','M1106 77C1120 77 1120 50 1129 50'].map(d=>evolutionWire(d,13.8,'e-parallel')).join('')+'</svg>'+evolutionPerson('人确定目标','human',160,12.1)+evolutionPerson('个人智能体统筹','team',425,12.6,'e-chief')+'<div class="e-specialists">'+[['需求分析','judge'],['界面设计','design'],['开发','code'],['测试','test']].map((r,i)=>'<div class="e-specialist e-beat" style="--at:13s">'+evolutionIcon(r[1])+'<b>'+r[0]+'</b></div>').join('')+'</div>'+evolutionPerson('人验收','check',1140,14.2)+'</div>'+
+ '<div class="e-ending e-beat" style="--at:14.5s">从使用 AI，到管理一支 <em>AI 团队。</em></div></section>'}
+function evolutionMounted(){const el=document.querySelector('.evolution-stage');if(!el)return;el.querySelectorAll('[data-e-control]').forEach(b=>b.onclick=()=>{const a=b.dataset.eControl;if(a==='pause'){const on=el.classList.toggle('e-paused');b.textContent=on?'继续动效':'暂停动效';b.setAttribute('aria-pressed',String(on))}else if(a==='all'){el.classList.add('e-show-all');el.classList.remove('e-paused');const pause=el.querySelector('[data-e-control=pause]');pause.textContent='暂停动效';pause.setAttribute('aria-pressed','false')}else if(a==='replay'){paint()}else if(a==='sources'){modal('AI 演进 · 依据与展示边界',evolutionSourceHTML)}})}
+const evolutionSourceHTML='<p>核对日期：2026-12-07。时间段沿用主讲分段，表示能力演进的叙事侧重，并非技术起源或严格断代；机器学习、生成式模型、多模态、推理和智能体长期交叠。</p><p>现有产品作为趋势代表。未来6—12个月为趋势展望，不代表发布承诺；研发流程为工作方式示意，不是模型测试或效率计时。四类专业角色可分工、部分并行，真实研发仍受任务依赖、集成与验收约束。</p><p>产品图标来自官方站点；ChatGPT和Meta、豆包使用所属品牌标识，并非自制的Dot、Muse或小豆专属Logo。</p><p><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener">IBM：AI与相关技术的关系</a><br><a href="https://www.workbuddy.cn/" target="_blank" rel="noopener">WorkBuddy</a> · <a href="https://wukong.dingtalk.com/" target="_blank" rel="noopener">钉钉悟空</a><br><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" target="_blank" rel="noopener">ChatGPT dots</a> · <a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/" target="_blank" rel="noopener">Meta Muse</a><br><a href="https://www.beijing.gov.cn/fuwu/lqfw/gggs/202611/t20261124_4957049.html" target="_blank" rel="noopener">豆包小豆：邀请制公测报道</a><br><a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Orca：多编码智能体编排</a></p>';

@@ -1,0 +1,14 @@
+article.workflow-intro{padding:25px 64px 19px;background:#0b1829;color:#f0f5f8}
+.workflow-heading{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.workflow-intro .workflow-heading h2{font-size:52px;line-height:1.2;letter-spacing:-.035em}
+.workflow-intro .workflow-live{flex:none;background:#80d9ca;color:#102b30;border-color:#80d9ca;font-size:21px;padding:12px 22px;text-decoration:none}
+.workflow-intro .workflow-live:hover{background:#a4eddf}
+.workflow-summary{font-size:25px;line-height:1.5;color:#b5cbdc;margin-top:12px}
+.workflow-screenshot{display:flex;align-items:center;justify-content:center;margin-top:16px;height:530px}
+.workflow-screenshot img{display:block;width:auto;height:100%;max-width:100%;object-fit:contain}
+.workflow-caption{font-size:17px;line-height:1.5;text-align:center;color:#a5bed1;margin-top:9px}
+.workflow-intro .workflow-overview{height:100%;display:grid;grid-template-rows:64px 46px minmax(0,1fr) 24px;gap:12px}
+.workflow-intro .workflow-heading{min-height:0}.workflow-intro .workflow-live{font-size:19px;padding:11px 19px}
+.workflow-entry-row{display:flex;align-items:stretch;gap:14px}.workflow-entry{display:flex;align-items:center;gap:11px;min-width:190px;padding:8px 18px;border-radius:15px;background:#eaf0df;color:#6d875a;text-decoration:none;font-size:22px;box-shadow:0 4px 15px #48653106}.workflow-entry:hover{background:#dde9d0}.workflow-entry svg{width:28px;height:28px;flex-shrink:0;color:#91a779}.workflow-entry i{font-size:18px;font-style:normal;margin-left:auto;color:#9aad86}
+.workflow-intro .workflow-screenshot{height:auto;min-height:0;margin:0}.workflow-intro .workflow-screenshot img{height:100%;max-height:100%;max-width:100%;width:auto;min-height:0}
+.workflow-intro .workflow-caption{margin:0;font-size:16px;line-height:24px}
