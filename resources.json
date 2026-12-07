@@ -728,6 +728,21 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "004bf5ec-3ef7-430d-8111-b0f5923f908d",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "看图写话六要素",
+        "type": "video",
+        "url": "https://v.douyin.com/jDDQrMaAIBs/",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "东方老师的日常",
+          "看图写话"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
