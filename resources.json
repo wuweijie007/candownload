@@ -697,6 +697,22 @@
           "提示词"
         ]
       }
+    },
+    {
+      "resourceId": "82f7f056-bdb1-4546-9056-5690bf9b6016",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "数线段.数三角形",
+        "type": "video",
+        "url": "https://v.douyin.com/oBzfhUuF5bA/",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "贝杭教育",
+          "数三角形",
+          "数线段"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
