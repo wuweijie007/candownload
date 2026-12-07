@@ -16,6 +16,9 @@ const resourceTypes = new Map([
   ['other', { label: '其他', action: '打开资源' }],
 ]);
 const anchor = /^#resource-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const uploadDateFormat = new Intl.DateTimeFormat('en', {
+  timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+});
 let categoryId = '';
 let subcategoryId = '';
 let topicId = '';
@@ -60,7 +63,16 @@ function renderNote(summary, compact = false) {
   return details;
 }
 
-function renderResourceRow({ resourceId, resourceRevision, resource }, classification, selectedTopics, position) {
+function renderUploadDate(uploadedAt) {
+  if (uploadedAt === null) return document.createTextNode('—');
+  const parts = uploadDateFormat.formatToParts(uploadedAt);
+  const label = ['year', 'month', 'day'].map(type => parts.find(part => part.type === type).value).join('-');
+  const date = element('time', label);
+  date.dateTime = new Date(uploadedAt).toISOString();
+  return date;
+}
+
+function renderResourceRow({ resourceId, resourceRevision, resource, uploadedAt }, classification, selectedTopics, position) {
   const row = element('tr');
   row.id = `resource-${resourceId}`;
   row.dataset.resourceRevision = String(resourceRevision);
@@ -84,7 +96,9 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
   }
   title.append(element('span', resource.title));
   const category = classification.join(' / ');
-  titleGroup.append(title, element('div', [type.label, category].filter(Boolean).join(' · '), 'resource-compact-meta'));
+  const compactMeta = element('div', [type.label, category].filter(Boolean).join(' · '), 'resource-compact-meta');
+  compactMeta.append(' · 上传日期 ', renderUploadDate(uploadedAt));
+  titleGroup.append(title, compactMeta);
   const tagCell = element('td', undefined, 'resource-col-tags');
   const labels = [...new Set([...(resource.tags ?? []), ...selectedTopics])];
   if (labels.length) {
@@ -105,6 +119,8 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
   const categoryCell = element('td', category, 'resource-col-category');
   const noteCell = element('td', undefined, 'resource-col-note');
   noteCell.append(renderNote(summary));
+  const dateCell = element('td', undefined, 'resource-col-date');
+  dateCell.append(renderUploadDate(uploadedAt));
   const actionCell = element('td', undefined, 'resource-col-action');
   const url = https(resource.url);
   if (url) {
@@ -117,7 +133,7 @@ function renderResourceRow({ resourceId, resourceRevision, resource }, classific
     link.append(element('span', '打开'), arrow);
     actionCell.append(link);
   }
-  row.append(indexCell, titleCell, typeCell, categoryCell, tagCell, noteCell, actionCell);
+  row.append(indexCell, titleCell, typeCell, categoryCell, tagCell, noteCell, dateCell, actionCell);
   return row;
 }
 
@@ -180,14 +196,9 @@ function renderTopics(scoped, terms) {
   }));
 }
 
-function matchRank(resource, classification, topics, query, terms) {
-  if (!terms.length) return 0;
-  const title = normalize(resource.title);
-  if (title === query) return 4;
-  if (title.startsWith(query) || terms.every(term => title.includes(term))) return 3;
+function matchesSearch(resource, classification, topics, terms) {
   const labels = [...(resource.tags ?? []), ...topics.flatMap(topicWords)];
-  if (includesTerms(labels, terms)) return 2;
-  return includesTerms([title, resource.summary, ...classification, ...labels], terms) ? 1 : -1;
+  return includesTerms([resource.title, resource.summary, ...classification, ...labels], terms);
 }
 
 function render() {
@@ -204,10 +215,8 @@ function render() {
     const subcategory = group?.subcategories.find(item => item.id === resource.subcategoryId);
     const classification = [group?.label, subcategory?.label].filter(Boolean);
     const tagged = (resource.topicIds ?? []).map(id => documentData.topics.find(topic => topic.id === id)).filter(Boolean);
-    const rank = matchRank(resource, classification, tagged, query, terms);
-    if (rank >= 0) matches.push({ entry, classification, tagged, rank });
+    if (matchesSearch(resource, classification, tagged, terms)) matches.push({ entry, classification, tagged });
   }
-  matches.sort((a, b) => b.rank - a.rank);
   rows.replaceChildren(...matches.map(({ entry, classification, tagged }, index) =>
     renderResourceRow(entry, classification, tagged.map(topic => topic.label), index + 1)));
   list.hidden = !matches.length;
@@ -215,12 +224,28 @@ function render() {
   renderTopics(scoped, terms);
 }
 
+async function loadUploadDates() {
+  const response = await fetch('resource-upload-dates.json', { cache: 'no-store', redirect: 'error' });
+  if (!response.ok) throw new Error('Upload dates unavailable');
+  const data = await response.json();
+  if (data.schemaVersion !== 1 || !data.uploadedAt || typeof data.uploadedAt !== 'object') throw new Error('Invalid upload dates');
+  return new Map(Object.entries(data.uploadedAt));
+}
+
 async function load() {
   try {
-    const response = await fetch('resources.json', { cache: 'no-store', redirect: 'error' });
+    const [response, uploadDates] = await Promise.all([
+      fetch('resources.json', { cache: 'no-store', redirect: 'error' }),
+      loadUploadDates().catch(() => new Map()),
+    ]);
     if (!response.ok) throw new Error('Resources unavailable');
     const data = await response.json();
     if (data.schemaVersion !== 1 || !['categories', 'topics', 'resources'].every(key => Array.isArray(data[key]))) throw new Error('Invalid resources');
+    data.resources = data.resources.map(entry => {
+      const value = uploadDates.get(entry.resourceId);
+      const timestamp = typeof value === 'string' ? Date.parse(value) : NaN;
+      return { ...entry, uploadedAt: Number.isFinite(timestamp) ? timestamp : null };
+    }).sort((a, b) => (b.uploadedAt ?? Number.MIN_SAFE_INTEGER) - (a.uploadedAt ?? Number.MIN_SAFE_INTEGER));
     documentData = data;
     const totals = new Map();
     for (const { resource } of data.resources) {
