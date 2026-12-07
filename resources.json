@@ -681,6 +681,22 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "81b8c713-df56-4c8c-bbd4-34c8e45b498f",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "同样的 AI，不一样的答案",
+        "summary": "13 页互动演示。涵盖模型选择、AI 工作流和提示词表达，支持键鼠开场、翻页和全屏。",
+        "type": "link",
+        "url": "https://wuweijie007.github.io/candownload/presentations/ai-answers/",
+        "categoryId": "category-d0dda35c-525f-4d18-b543-dacafe21e163",
+        "tags": [
+          "在线演示",
+          "AI工作流",
+          "提示词"
+        ]
+      }
     }
   ]
 }
