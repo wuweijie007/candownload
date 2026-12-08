@@ -743,6 +743,24 @@
         ],
         "topicIds": []
       }
+    },
+    {
+      "resourceId": "ecb94d72-d530-461d-b566-2e2a63d1535d",
+      "resourceRevision": 1,
+      "resource": {
+        "title": "中小学数学知识图谱",
+        "summary": "以知识点的先修关系组织课程，辅助定位学习薄弱点并提供练习与诊断。备注：适合家长、教师及中小学生；公开仓库采用非商业许可，题目和诊断结果需人工核对，网页交互尚未实测。",
+        "type": "link",
+        "url": "https://math.pansgo.com/explore/#cnm_p019",
+        "categoryId": "category-45ab6a62-e59c-4c6e-b994-5a0724156cbf",
+        "tags": [
+          "小学数学",
+          "知识图谱",
+          "薄弱点诊断",
+          "数学思维"
+        ],
+        "topicIds": []
+      }
     }
   ]
 }
